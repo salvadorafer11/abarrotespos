@@ -1,0 +1,5 @@
+evento,fuente,archivo_bronce,capturado_utc,dias,venta_total,venta_promedio_dia,ganancia_total
+,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,644,5627157.0,8737.82,1401874.2
+cabalgata,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,2,33428.0,16714.0,8242.8
+fiestas_charrotaurinas,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,26,317489.0,12211.12,78799.5
+navidad,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,12,136526.0,11377.17,33946.8

@@ -42,9 +42,13 @@ METRICAS = {
 
 
 def _emparejar(df: pd.DataFrame, a: str, b: str, metrica: str):
-    """Regresa dos arreglos alineados por número de réplica (medición pareada)."""
-    da = df[df["version"] == a].set_index("repeticion")[metrica]
-    db = df[df["version"] == b].set_index("repeticion")[metrica]
+    """Regresa dos arreglos alineados por número de réplica (medición pareada).
+
+    La memoria solo se mide en las primeras réplicas (ver benchmark_pipeline), así que
+    se descartan los vacíos antes de emparejar: cada métrica usa las réplicas que sí tiene.
+    """
+    da = df[df["version"] == a].set_index("repeticion")[metrica].dropna()
+    db = df[df["version"] == b].set_index("repeticion")[metrica].dropna()
     comun = da.index.intersection(db.index)
     return da.loc[comun].to_numpy(float), db.loc[comun].to_numpy(float), len(comun)
 
@@ -63,15 +67,22 @@ def analizar_metrica(antes: np.ndarray, despues: np.ndarray, metrica: str) -> di
         p_norm, normal = float("nan"), False
 
     # 2) prueba pareada adecuada
-    if normal:
+    #    Ojo con el caso determinista: si TODAS las diferencias son iguales, no hay varianza
+    #    y una prueba de hipótesis no aplica. Hay que separar dos situaciones distintas que
+    #    se ven iguales para Wilcoxon: que la diferencia sea siempre 0 (no cambió nada) o
+    #    que sea siempre la misma cantidad distinta de 0 (cambió, y de forma exacta).
+    if np.allclose(dif, 0):
+        prueba = "sin diferencia (todas las réplicas iguales)"
+        stat, p = float("nan"), 1.0
+    elif np.ptp(dif) == 0:
+        prueba = "medición determinista (diferencia constante, sin varianza)"
+        stat, p = float("nan"), 0.0
+    elif normal:
         prueba = "t pareada"
         stat, p = stats.ttest_rel(antes, despues)
     else:
         prueba = "Wilcoxon (rangos con signo)"
-        if np.ptp(dif) == 0:
-            stat, p = float("nan"), 1.0        # sin diferencia: no hay nada que probar
-        else:
-            stat, p = stats.wilcoxon(antes, despues)
+        stat, p = stats.wilcoxon(antes, despues)
 
     # 3) IC 95 % de la diferencia media (t de Student)
     sd = dif.std(ddof=1) if n > 1 else 0.0
@@ -82,8 +93,10 @@ def analizar_metrica(antes: np.ndarray, despues: np.ndarray, metrica: str) -> di
         margen = 0.0
     ic = (dif.mean() - margen, dif.mean() + margen)
 
-    # 4) tamaño del efecto (d de Cohen pareada)
-    d_cohen = dif.mean() / sd if sd > 0 else 0.0
+    # 4) tamaño del efecto (d de Cohen pareada).
+    #    Si no hay varianza en las diferencias, la d no está definida (se dividiría entre 0):
+    #    se reporta como None en vez de inventar un 0, que se leería como "sin efecto".
+    d_cohen = dif.mean() / sd if sd > 0 else None
 
     return {
         "n_replicas": n,
@@ -99,7 +112,7 @@ def analizar_metrica(antes: np.ndarray, despues: np.ndarray, metrica: str) -> di
         "p_valor": round(float(p), 6),
         "significativo_95": bool(p < 0.05),
         "ic95_diferencia": [round(float(ic[0]), 3), round(float(ic[1]), 3)],
-        "d_cohen": round(float(d_cohen), 2),
+        "d_cohen": None if d_cohen is None else round(float(d_cohen), 2),
     }
 
 
@@ -169,7 +182,9 @@ def main() -> None:
               f"{args.b} {r['media_despues']}±{r['desv_despues']}   {flecha} {pct:+.1f}%")
         print(f"  {r['prueba']}: p = {r['p_valor']:.4g}  ({sig} al 95%)")
         print(f"  IC 95% de la diferencia: [{ic[0]}, {ic[1]}] {unidad}")
-        print(f"  tamaño del efecto (d de Cohen): {r['d_cohen']}\n")
+        d = r["d_cohen"]
+        print(f"  tamaño del efecto (d de Cohen): "
+              f"{d if d is not None else 'no aplica (sin varianza)'}\n")
 
     # eje de errores (filas en cuarentena): se reporta aunque la demo sea limpia
     err_a = int(df[df["version"] == args.a]["filas_cuarentena"].sum())

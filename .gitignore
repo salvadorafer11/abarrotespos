@@ -10,3 +10,4 @@ respaldos/
 # Plata de ventas pesa ~17 MB y se reconstruye desde bronce con `python -m pipeline.ejecutar`
 data/plata/ventas.csv
 laboratorio/resultados/_tmp/
+data/plata/ventas.parquet
