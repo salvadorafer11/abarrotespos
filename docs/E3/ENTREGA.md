@@ -37,17 +37,36 @@
 # 1) Foto base (ya corrida; vuelve a correrla si quieres):
 python -m laboratorio.benchmark_pipeline --version antes --replicas 10
 
-# 2) Después de integrar la optimización de Julio (J3):
+# 2) Foto después (pipeline optimizado, ya integrado):
 python -m laboratorio.benchmark_pipeline --version despues --replicas 10
 
 # 3) Comparación estadística + gráfica:
 python -m laboratorio.analisis_optimizacion
 ```
 
-**Estado al momento de escribir esto:** la foto **"antes"** está medida (10 réplicas reales:
-7.64 s ± 0.31, 35.0 MB, 0 en cuarentena). El instrumento está validado (no marca mejoras
-falsas: antes vs. control dio p=0.465). Falta la foto **"después"**, que depende de que Julio
-integre su optimización J3; con un comando se cierra.
+**Resultado final (misma máquina, 10 réplicas pareadas):**
+
+| Métrica | Antes | Después | Cambio | Prueba |
+|---|---|---|---|---|
+| Tiempo | 1.437 s ± 0.088 | 0.458 s ± 0.037 | −68.1 % (3.1x) | t pareada, p < 0.0001, IC95 [0.919, 1.039] s |
+| Memoria pico | 35.00 MB | 26.80 MB | −23.4 % | diferencia determinista (8.2 MB en todas las réplicas) |
+| Disco (plata) | 18.6 MB | 1.1 MB | −94 % | — |
+| Errores (cuarentena) | 0 | 0 | sin cambio | — |
+
+El instrumento está validado: antes vs. control (dos corridas sin optimizar) dio p = 0.534, o sea
+no marca mejoras falsas. La primera línea base (7.64 s) se descartó porque `tracemalloc` inflaba el
+tiempo 6.1x; ver defecto 2 en la relatoría.
+
+**No-regresión (Calidad):** las 4 tablas oro que ya existían (`ventas_diarias`,
+`ventas_producto_mes`, `fiados_por_cliente`, `competencia_tienda_piloto`) salen iguales entre
+`23db671` (antes) y la versión integrada (tolerancia 1e-8 en decimales). Se corre con:
+
+```bash
+E3_ORO_ANTES=<oro de 23db671> E3_ORO_DESPUES=<oro integrado> python -m pytest tests/test_no_regresion.py
+```
+
+**Suite completa en la versión integrada:** 61 pruebas aprobadas, 4 omitidas en CI (las de
+no-regresión, que necesitan las dos carpetas), ruff limpio. Con las carpetas: 14/14 aprobadas.
 
 ---
 
