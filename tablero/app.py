@@ -192,6 +192,10 @@ ESTILOS = """
 /* La barra de Streamlit se oculta: la app tiene su propia barra superior */
 [data-testid="stHeader"] { display: none; }
 [data-testid="stMain"] { scroll-behavior: smooth; }
+/* El contenedor principal es enfocable (para desplazarse con el teclado) y el navegador le
+   dibujaba un marco gris alrededor de toda la página. Los botones y enlaces conservan su
+   contorno azul de foco. */
+[data-testid="stMain"]:focus, [data-testid="stMain"]:focus-visible { outline: none; }
 .block-container { max-width: 1560px; padding: 1.5rem 2rem 2.5rem; }
 
 /* Barra superior: logo cuadrado, nombre y, a la derecha, el estado de los datos y la tienda */
