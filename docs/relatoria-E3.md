@@ -4,7 +4,6 @@
 **Fecha:** 30 de noviembre de 2026 · **Equipo:** Julio (Ing. de Datos), Ángel (Análisis), José Rey (Calidad)
 
 > Cada integrante completa su columna antes del cierre. Lo de Análisis (Ángel) ya está escrito;
-> Julio y José Rey agregan lo suyo en las secciones marcadas.
 
 ---
 
@@ -32,12 +31,20 @@ tercero lo pueda usar, y cerrar con la **prueba de que la optimización no rompi
 - Dejé el cuaderno `experimento_E3.ipynb` que corre y explica todo, y la comparativa en
   `docs/E3/optimizacion.md`.
 
-**Ingeniería de Datos (Julio).** _(Julio completa lo suyo.)_ Como respaldo, ante el riesgo de no
-llegar a la hora de entrega, se preparó en la rama `respaldo-e3` una versión con la capa oro
-ampliada a 7 tablas, las 4 optimizaciones medidas, el dataset publicado bajo CC BY 4.0 y su
-datasheet. Si Julio entrega lo suyo, se usa lo de él y el respaldo se descarta.
+**Ingeniería de Datos (Julio).** Ante el riesgo de no llegar a la hora de entrega, se preparó en
+la rama `respaldo-e3` la capa oro ampliada a 7 tablas, las 4 optimizaciones medidas, el dataset
+publicado bajo CC BY 4.0 y su datasheet. Julio lo revisó, confirmó que se une sin conflictos con
+`main` (que ya trae su integración de PROFECO, el tablero y el informe del mes del PR #3), que el
+pipeline corre y que pasan las pruebas, y el equipo decidió usarlo.
+_(Párrafo de Julio: pendiente de pegar.)_
 
-**Calidad (José Rey).** _(José Rey completa: pruebas de la capa oro, prueba de no-regresión, métricas de errores, ISO 25012 del dataset, auditoría cruzada.)_
+**Calidad (José Rey).** Se agregaron `tests/test_oro.py` (cada tabla oro existe, trae sus
+columnas, linaje y totales que cuadran contra plata) y `tests/test_no_regresion.py` (compara por
+clave las 4 tablas oro comunes entre `23db671` y la versión optimizada `bcd64a2`, con tolerancia
+1e-8). Se documentaron `docs/calidad/metricas-E3.md` y `docs/calidad/iso25012-dataset.md`
+(evaluación ISO/IEC 25012 del dataset publicado). Al integrar todo: 61 pruebas aprobadas y
+no-regresión 14/14. La auditoría cruzada (`docs/calidad/auditoria-cruzada-E3.md`) tiene la
+metodología lista y queda pendiente de que se asigne el equipo auditado.
 
 ## 3. ¿Qué decisiones se tomaron y por qué?
 
@@ -61,6 +68,16 @@ _(Cada quien anota los suyos en `calidad/defectos-<nombre>.csv`.)_
 - **Ángel · defecto 3:** con diferencias constantes (la memoria resultó determinista), Wilcoxon
   devolvía p = 1.0, que se leería como "no hay mejora" cuando la diferencia era exacta y de
   8.2 MB. Se separó el caso "sin diferencia" del caso "diferencia determinista".
+- **José Rey · defecto 4:** las pruebas de la capa oro se habían planteado con nombres de tabla que
+  no coincidían con las salidas reales de `oro()`; Codex lo detectó y las pruebas se escribieron
+  contra las salidas reales del código.
+- **Integración · defecto 5 (abierto, responsable Julio):** en `precios_por_cadena`, la columna
+  `mas_barata_en` cambia entre el archivo guardado y una corrida nueva del mismo `main` (p. ej.
+  Wal-mart 1 → 0). Causa: `pipeline/precios.py` ordena con `sort_values("precio_equivalente")`,
+  que no es estable, y en un empate de precio gana la cadena que venga primero. No viene de la
+  optimización (la versión integrada da exactamente lo mismo que `main`) y la tabla no va en el
+  dataset publicado. Corrección propuesta: desempatar por nombre,
+  `sort_values(["precio_equivalente", "cadena_comercial"], kind="mergesort")`.
 
 ## 5. ¿Qué se aprendió?
 
@@ -74,6 +91,6 @@ _(Cada quien anota los suyos en `calidad/defectos-<nombre>.csv`.)_
 |---|---|---|
 | Ángel | Claude | Estructurar el instrumento de medición y el análisis estadístico (benchmark, prueba pareada, IC, gráfica) y redactar los documentos. Todos los números salen de correr los scripts; el autor reproduce y explica cada paso. |
 | Julio | _(completar)_ | |
-| José Rey | _(completar: ChatGPT/Codex, para qué)_ | |
+| José Rey | Codex | Escribir y verificar las pruebas de la capa oro y de no-regresión, y redactar las métricas E3 y la evaluación ISO 25012. _(José Rey confirma o ajusta.)_ |
 
 Regla del equipo: lo que no se pueda explicar en la defensa, no cuenta.
