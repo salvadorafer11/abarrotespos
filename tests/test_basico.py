@@ -52,6 +52,17 @@ def test_fraccionado_tiene_alias_d_igual_abc():
     assert len(ef.plan_2k(list("ABC"), 2)) == 16
 
 
+def test_csv_categorico_con_evento_vacio(tmp_path):
+    # Regresion del defecto 1 de Angel: dtype="category" en read_csv tronaba con "evento" vacio.
+    df = ventas_demo.generar("2025-01-01", "2026-10-31")
+    ruta = tmp_path / "t.csv"
+    df.to_csv(ruta, index=False)
+    leido = ef._leer(ruta, "csv", "categorico")
+    assert len(leido) == len(df)
+    assert str(leido["evento"].dtype) == "category"
+    assert "" in leido["evento"].cat.categories
+
+
 def test_geo_sjoin_500m_en_metros():
     piloto = {"nombre": "piloto", "lat": 19.2675, "lon": -103.7375,
               "coordenadas_confirmadas": True}
