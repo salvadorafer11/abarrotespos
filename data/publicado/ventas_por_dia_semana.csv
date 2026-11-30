@@ -1,0 +1,8 @@
+dia_semana,fuente,archivo_bronce,capturado_utc,dias,venta_promedio,ganancia_promedio
+Friday,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,98,8285.73,2062.95
+Monday,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,97,8358.09,2080.76
+Saturday,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,98,10482.05,2612.63
+Sunday,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,98,10461.73,2600.71
+Thursday,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,98,8230.11,2049.56
+Tuesday,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,97,8370.89,2089.67
+Wednesday,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,98,8375.97,2085.69

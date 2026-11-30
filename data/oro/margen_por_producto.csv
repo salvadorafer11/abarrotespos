@@ -1,0 +1,26 @@
+producto,categoria,fuente,archivo_bronce,capturado_utc,piezas,tickets,venta,ganancia,margen_pct
+Refresco cola 600 ml,bebidas,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,29269,14812,585380.0,160979.5,27.5
+Tortilla de maiz 1 kg,basicos,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,23087,11754,554088.0,115435.0,20.83
+Cerveza lata 355 ml,bebidas,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,19359,9921,425898.0,106474.5,25.0
+Refresco cola 2.5 L,bebidas,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,9227,4834,415215.0,101497.0,24.44
+Agua natural 1 L,bebidas,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,15472,7948,216608.0,92832.0,42.86
+Huevo blanco 1 kg,basicos,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,10806,5640,518688.0,86448.0,16.67
+Pan dulce pieza,panaderia,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,19121,9711,191210.0,76484.0,40.0
+Leche entera 1 L,lacteos,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,16879,8663,489491.0,75955.5,15.52
+Papas fritas 45 g,botanas,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,13773,7202,261687.0,75751.5,28.95
+Dulces surtidos,botanas,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,31379,15853,156895.0,69033.8,44.0
+Bolsa de hielo 5 kg,bebidas,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,4654,2535,139620.0,65156.0,46.67
+Pan de caja grande,panaderia,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,6846,3637,355992.0,61614.0,17.31
+Queso fresco 250 g,lacteos,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,4724,2544,212580.0,56688.0,26.67
+Galletas paquete,botanas,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,9133,4760,164394.0,50231.5,30.56
+Papel higienico 4 rollos,limpieza,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,4623,2518,166428.0,36984.0,22.22
+Jugo 1 L,bebidas,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,3833,2125,122656.0,34497.0,28.12
+Arroz 1 kg,basicos,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,4663,2568,149216.0,32641.0,21.88
+Atun en lata 140 g,basicos,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,5384,2917,129216.0,32304.0,25.0
+Frijol bayo 1 kg,basicos,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,3924,2171,149112.0,31392.0,21.05
+Aceite vegetal 1 L,basicos,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,3824,2170,172080.0,30592.0,17.78
+Jabon de lavanderia 1 kg,limpieza,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,3221,1854,135282.0,28989.0,21.43
+Azucar estandar 1 kg,basicos,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,4574,2536,155516.0,27444.0,17.65
+Sopa de pasta 200 g,basicos,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,7788,4114,93456.0,27258.0,29.17
+Yogur bebible 250 g,lacteos,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,6124,3298,85736.0,24496.0,28.57
+Cloro 1 L,limpieza,pos_demo,tickets_demo.csv.gz,2026-11-23T11:44:45.150073+00:00,3098,1782,68156.0,21686.0,31.82
