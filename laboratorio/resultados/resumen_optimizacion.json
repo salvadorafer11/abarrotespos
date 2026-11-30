@@ -1,0 +1,48 @@
+{
+  "base": "antes",
+  "optimizada": "despues",
+  "metricas": {
+    "segundos": {
+      "n_replicas": 10,
+      "media_antes": 1.437,
+      "media_despues": 0.458,
+      "desv_antes": 0.088,
+      "desv_despues": 0.037,
+      "diferencia_media": 0.979,
+      "mejora_pct": 68.1,
+      "normalidad_shapiro_p": 0.1018,
+      "prueba": "t pareada",
+      "estadistico": 37.0333,
+      "p_valor": 0.0,
+      "significativo_95": true,
+      "ic95_diferencia": [
+        0.919,
+        1.039
+      ],
+      "d_cohen": 11.71
+    },
+    "memoria_pico_mb": {
+      "n_replicas": 3,
+      "media_antes": 35.0,
+      "media_despues": 26.8,
+      "desv_antes": 0.0,
+      "desv_despues": 0.0,
+      "diferencia_media": 8.2,
+      "mejora_pct": 23.4,
+      "normalidad_shapiro_p": null,
+      "prueba": "medición determinista (diferencia constante, sin varianza)",
+      "estadistico": null,
+      "p_valor": 0.0,
+      "significativo_95": true,
+      "ic95_diferencia": [
+        8.2,
+        8.2
+      ],
+      "d_cohen": null
+    }
+  },
+  "errores": {
+    "cuarentena_total_antes": 0,
+    "cuarentena_total_despues": 0
+  }
+}
