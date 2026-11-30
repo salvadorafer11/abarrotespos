@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbarrotesPOS — Demostración</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#0d7a6b; --verde-osc:#095c51; --verde-claro:#e6f4f1;
+  --tinta:#0f1b1a; --tinta-2:#51625f; --tinta-3:#8a9b98;
+  --linea:#dfe7e5; --fondo:#f5f8f7; --blanco:#fff;
+  --rojo:#c2410c; --rojo-bg:#fdf1ec; --amarillo:#a16207; --amarillo-bg:#fdf8e7;
+  --ok:#0d7a6b; --ok-bg:#e6f4f1;
+  --sombra:0 1px 2px rgba(15,27,26,.05),0 4px 14px rgba(15,27,26,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,sans-serif;background:var(--fondo);color:var(--tinta);-webkit-font-smoothing:antialiased;font-size:15px;line-height:1.5}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;font-size:inherit}
+input,select{font-family:inherit;font-size:inherit}
+
+/* ===== Estructura ===== */
+.app{display:flex;min-height:100vh}
+.lateral{width:232px;flex-shrink:0;background:var(--tinta);color:#fff;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.marca{padding:22px 20px 18px;border-bottom:1px solid rgba(255,255,255,.1)}
+.marca h1{font-size:17px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.marca .punto{width:9px;height:9px;border-radius:50%;background:#34d399;flex-shrink:0}
+.marca p{font-size:12px;color:rgba(255,255,255,.55);margin-top:5px}
+.nav{padding:12px 10px;flex:1}
+.nav button{display:flex;align-items:center;gap:11px;width:100%;padding:10px 12px;border-radius:8px;color:rgba(255,255,255,.72);font-size:14px;font-weight:500;text-align:left;margin-bottom:2px;transition:.12s}
+.nav button:hover{background:rgba(255,255,255,.07);color:#fff}
+.nav button.on{background:var(--verde);color:#fff}
+.nav svg{width:17px;height:17px;flex-shrink:0;stroke-width:1.9}
+.pie-lat{padding:14px 20px;border-top:1px solid rgba(255,255,255,.1);font-size:11px;color:rgba(255,255,255,.4);line-height:1.6}
+
+.principal{flex:1;min-width:0;display:flex;flex-direction:column}
+.barra{background:var(--blanco);border-bottom:1px solid var(--linea);padding:14px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;position:sticky;top:0;z-index:20}
+.barra h2{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.barra .sub{font-size:12.5px;color:var(--tinta-2);margin-top:2px}
+.tienda{text-align:right;font-size:12.5px;color:var(--tinta-2);line-height:1.45}
+.tienda b{display:block;color:var(--tinta);font-size:13.5px;font-weight:600}
+.lienzo{padding:24px 26px 60px;flex:1}
+.vista{display:none}.vista.on{display:block}
+
+/* ===== Piezas ===== */
+.tarjeta{background:var(--blanco);border:1px solid var(--linea);border-radius:11px;box-shadow:var(--sombra)}
+.tj-tit{padding:15px 18px;border-bottom:1px solid var(--linea);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.tj-tit h3{font-size:14.5px;font-weight:600}
+.tj-tit p{font-size:12.5px;color:var(--tinta-2);margin-top:2px}
+.etq{font-size:11px;font-weight:600;padding:3px 9px;border-radius:20px;letter-spacing:.02em;white-space:nowrap}
+.etq.ok{background:var(--ok-bg);color:var(--ok)}
+.etq.al{background:var(--amarillo-bg);color:var(--amarillo)}
+.etq.ur{background:var(--rojo-bg);color:var(--rojo)}
+
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:13px;margin-bottom:20px}
+.kpi{background:var(--blanco);border:1px solid var(--linea);border-radius:11px;padding:16px 17px;box-shadow:var(--sombra)}
+.kpi .et{font-size:12px;color:var(--tinta-2);font-weight:500;display:flex;align-items:center;gap:6px}
+.kpi .vl{font-size:25px;font-weight:700;letter-spacing:-.025em;margin-top:7px;font-variant-numeric:tabular-nums}
+.kpi .nt{font-size:11.5px;margin-top:5px;font-weight:500}
+.sube{color:var(--ok)}.baja{color:var(--rojo)}.neutro{color:var(--tinta-3)}
+
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11px;font-weight:600;color:var(--tinta-2);text-transform:uppercase;letter-spacing:.05em;padding:10px 18px;border-bottom:1px solid var(--linea);background:#fbfcfc;white-space:nowrap}
+td{padding:11px 18px;border-bottom:1px solid #eef3f2;font-size:13.5px}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fafcfb}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.prod-nom{font-weight:500}
+.mini{font-size:11.5px;color:var(--tinta-3);margin-top:1px}
+
+/* ===== Punto de venta ===== */
+.pos{display:grid;grid-template-columns:1fr 352px;gap:18px;align-items:start}
+.buscador{position:relative;margin-bottom:14px}
+.buscador input{width:100%;padding:12px 14px 12px 40px;border:1px solid var(--linea);border-radius:10px;background:var(--blanco);outline:none;box-shadow:var(--sombra)}
+.buscador input:focus{border-color:var(--verde);box-shadow:0 0 0 3px var(--verde-claro)}
+.buscador svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--tinta-3);stroke-width:2}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:10px}
+.art{background:var(--blanco);border:1px solid var(--linea);border-radius:10px;padding:12px;text-align:left;transition:.12s;box-shadow:var(--sombra)}
+.art:hover{border-color:var(--verde);transform:translateY(-1px)}
+.art:active{transform:translateY(0)}
+.art .ico{font-size:21px;margin-bottom:7px}
+.art .nm{font-size:13px;font-weight:500;line-height:1.3;margin-bottom:5px;min-height:34px}
+.art .pr{font-size:15px;font-weight:700;color:var(--verde)}
+.art .st{font-size:11px;color:var(--tinta-3);margin-top:3px}
+.art.sin{opacity:.42;pointer-events:none}
+
+.ticket{background:var(--blanco);border:1px solid var(--linea);border-radius:11px;box-shadow:var(--sombra);position:sticky;top:86px;display:flex;flex-direction:column;max-height:calc(100vh - 110px)}
+.tk-cab{padding:14px 17px;border-bottom:1px solid var(--linea);display:flex;justify-content:space-between;align-items:center}
+.tk-cab h3{font-size:14.5px;font-weight:600}
+.tk-cab button{font-size:12px;color:var(--rojo);font-weight:500}
+.tk-lista{flex:1;overflow-y:auto;min-height:92px;max-height:300px}
+.tk-vacio{padding:36px 18px;text-align:center;color:var(--tinta-3);font-size:13px}
+.renglon{padding:10px 17px;border-bottom:1px solid #eef3f2;display:flex;gap:10px;align-items:center}
+.renglon .inf{flex:1;min-width:0}
+.renglon .nm{font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.renglon .du{font-size:11.5px;color:var(--tinta-3);margin-top:1px}
+.cant{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.cant button{width:23px;height:23px;border-radius:6px;background:var(--fondo);border:1px solid var(--linea);font-size:14px;font-weight:600;color:var(--tinta-2);display:flex;align-items:center;justify-content:center;line-height:1}
+.cant button:hover{background:var(--verde-claro);border-color:var(--verde);color:var(--verde)}
+.cant span{min-width:19px;text-align:center;font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.renglon .im{font-size:13.5px;font-weight:600;min-width:62px;text-align:right;font-variant-numeric:tabular-nums}
+.tk-pie{padding:15px 17px;border-top:1px solid var(--linea);background:#fbfcfc;border-radius:0 0 11px 11px}
+.lin{display:flex;justify-content:space-between;font-size:13px;color:var(--tinta-2);margin-bottom:6px}
+.lin.tot{font-size:21px;font-weight:700;color:var(--tinta);margin:11px 0 14px;padding-top:11px;border-top:1px solid var(--linea);font-variant-numeric:tabular-nums}
+.pagos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.pg{padding:9px;border:1px solid var(--linea);border-radius:8px;font-size:13px;font-weight:500;background:var(--blanco);text-align:center}
+.pg.on{background:var(--verde-claro);border-color:var(--verde);color:var(--verde-osc);font-weight:600}
+.btn{width:100%;padding:12px;background:var(--verde);color:#fff;border-radius:9px;font-weight:600;font-size:14.5px;transition:.12s}
+.btn:hover{background:var(--verde-osc)}
+.btn:disabled{background:#cbd5d3;cursor:not-allowed}
+.btn.sec{background:var(--blanco);color:var(--tinta);border:1px solid var(--linea)}
+.btn.sec:hover{background:var(--fondo)}
+
+/* ===== Gráfica ===== */
+.graf{padding:20px 18px 14px}
+.barras{display:flex;align-items:flex-end;gap:7px;height:172px;padding-bottom:10px}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+.bar{width:100%;max-width:46px;background:var(--verde);border-radius:5px 5px 0 0;min-height:4px;transition:.5s cubic-bezier(.2,.8,.3,1);position:relative}
+.bar.alto{background:var(--verde-osc)}
+.bar:hover::after{content:attr(data-v);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--tinta);color:#fff;font-size:11px;padding:4px 8px;border-radius:5px;white-space:nowrap;font-weight:500}
+.col .dia{font-size:11.5px;color:var(--tinta-2);font-weight:500}
+.col .dia b{display:block;color:var(--tinta);font-size:10.5px;font-weight:600;margin-top:1px}
+
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tres{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.sep{height:18px}
+
+/* ===== Barras de progreso ===== */
+.pbar{height:6px;background:#eef3f2;border-radius:4px;overflow:hidden;margin-top:6px}
+.pbar i{display:block;height:100%;background:var(--verde);border-radius:4px}
+.pbar i.bajo{background:var(--rojo)}
+.pbar i.medio{background:var(--amarillo)}
+
+/* ===== Precios ===== */
+.semaforo{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600}
+.bolita{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+/* ===== Corte ===== */
+.corte{max-width:560px}
+.campo{margin-bottom:15px}
+.campo label{display:block;font-size:12.5px;font-weight:500;color:var(--tinta-2);margin-bottom:6px}
+.campo input{width:100%;padding:11px 13px;border:1px solid var(--linea);border-radius:9px;outline:none;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.campo input:focus{border-color:var(--verde);box-shadow:0 0 0 3px var(--verde-claro)}
+.result{padding:16px 17px;border-radius:10px;margin-top:16px;display:none}
+.result.on{display:block}
+.result.bien{background:var(--ok-bg);border:1px solid #a7d9d0}
+.result.mal{background:var(--rojo-bg);border:1px solid #f0c3ad}
+.result h4{font-size:15px;font-weight:600;margin-bottom:5px}
+.result p{font-size:13px;line-height:1.55}
+.result .cifra{font-size:27px;font-weight:700;margin:7px 0;font-variant-numeric:tabular-nums}
+
+/* ===== Aviso demo ===== */
+.aviso{background:#fffbeb;border:1px solid #fde68a;color:#854d0e;padding:10px 15px;border-radius:9px;font-size:12.5px;margin-bottom:20px;display:flex;gap:9px;align-items:flex-start;line-height:1.5}
+.aviso svg{width:15px;height:15px;flex-shrink:0;margin-top:1px;stroke-width:2}
+
+/* ===== Modal ===== */
+.capa{position:fixed;inset:0;background:rgba(15,27,26,.45);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.capa.on{display:flex}
+.modal{background:var(--blanco);border-radius:13px;max-width:330px;width:100%;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.mcab{padding:22px 22px 0;text-align:center}
+.mcab .check{width:46px;height:46px;border-radius:50%;background:var(--ok-bg);color:var(--verde);display:flex;align-items:center;justify-content:center;margin:0 auto 13px}
+.mcab .check svg{width:24px;height:24px;stroke-width:2.5}
+.mcab h3{font-size:17px;font-weight:600}
+.mcab p{font-size:13px;color:var(--tinta-2);margin-top:4px}
+.mcuerpo{padding:18px 22px;font-size:13px}
+.mcuerpo .lin{padding:5px 0}
+.mcuerpo .lin.tot{font-size:18px;margin:9px 0 0;padding-top:9px}
+.mpie{padding:0 22px 22px}
+
+/* ===== Móvil ===== */
+.tabs-movil{display:none}
+@media(max-width:1080px){.pos{grid-template-columns:1fr}.ticket{position:static;max-height:none}.tres,.dos{grid-template-columns:1fr}}
+@media(max-width:820px){
+  .lateral{display:none}
+  .app{flex-direction:column}
+  .barra{padding:12px 16px}.lienzo{padding:16px 16px 90px}
+  .tabs-movil{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--blanco);border-top:1px solid var(--linea);z-index:50;padding:7px 4px calc(7px + env(safe-area-inset-bottom))}
+  .tabs-movil button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;font-size:10px;font-weight:500;color:var(--tinta-3);border-radius:8px}
+  .tabs-movil button.on{color:var(--verde)}
+  .tabs-movil svg{width:19px;height:19px;stroke-width:1.9}
+  .kpi .vl{font-size:22px}
+  th,td{padding:9px 13px}
+  .tienda{display:none}
+  .barras{height:140px}
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="lateral">
+    <div class="marca">
+      <h1><span class="punto"></span>AbarrotesPOS</h1>
+      <p>Versión demostración</p>
+    </div>
+    <nav class="nav" id="nav"></nav>
+    <div class="pie-lat">
+      Proyecto integrador<br>7.º semestre · Ing. Informática
+    </div>
+  </aside>
+
+  <main class="principal">
+    <header class="barra">
+      <div>
+        <h2 id="titulo">Punto de venta</h2>
+        <p class="sub" id="subtitulo">Cobra rápido y el inventario se descuenta solo</p>
+      </div>
+      <div class="tienda">
+        <b id="nombreTienda">Abarrotes El Amiguito</b>
+        <span id="fechaHoy"></span>
+      </div>
+    </header>
+
+    <div class="lienzo">
+      <div class="aviso">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span><b>Demostración con datos de ejemplo.</b> Las cifras son simuladas para mostrar cómo se vería el sistema trabajando. Con la tienda conectada, estos números salen de sus ventas reales.</span>
+      </div>
+
+      <!-- ============ PUNTO DE VENTA ============ -->
+      <section class="vista on" id="v-pos">
+        <div class="pos">
+          <div>
+            <div class="buscador">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="text" id="busca" placeholder="Buscar producto o escanear código…" autocomplete="off">
+            </div>
+            <div class="rejilla" id="rejilla"></div>
+          </div>
+
+          <div class="ticket">
+            <div class="tk-cab">
+              <h3>Venta actual</h3>
+              <button onclick="limpiar()">Cancelar</button>
+            </div>
+            <div class="tk-lista" id="tkLista">
+              <div class="tk-vacio">Toca un producto para agregarlo</div>
+            </div>
+            <div class="tk-pie">
+              <div class="lin"><span>Artículos</span><span id="nArt">0</span></div>
+              <div class="lin"><span>Ganancia de esta venta</span><span id="gana" style="color:var(--verde);font-weight:600">$0.00</span></div>
+              <div class="lin tot"><span>Total</span><span id="total">$0.00</span></div>
+              <div class="pagos">
+                <button class="pg on" data-pago="contado" onclick="pago('contado')">Contado</button>
+                <button class="pg" data-pago="fiado" onclick="pago('fiado')">Fiado</button>
+              </div>
+              <button class="btn" id="btnCobrar" onclick="cobrar()" disabled>Cobrar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ INVENTARIO ============ -->
+      <section class="vista" id="v-inv">
+        <div class="kpis" id="kpisInv"></div>
+        <div class="tarjeta" style="margin-bottom:18px">
+          <div class="tj-tit">
+            <div><h3>Por caducar</h3><p>Ponlos en oferta antes de que se echen a perder</p></div>
+            <span class="etq ur" id="nCaduca"></span>
+          </div>
+          <div style="overflow-x:auto">
+            <table><thead><tr><th>Producto</th><th>Lote</th><th class="num">Piezas</th><th>Caduca</th><th class="num">Valor en riesgo</th><th>Sugerencia</th></tr></thead>
+            <tbody id="tbCaduca"></tbody></table>
+          </div>
+        </div>
+        <div class="tarjeta">
+          <div class="tj-tit"><div><h3>Existencias</h3><p>El sistema descuenta solo conforme vendes</p></div></div>
+          <div style="overflow-x:auto">
+            <table><thead><tr><th>Producto</th><th class="num">En tienda</th><th>Nivel</th><th class="num">Precio</th><th class="num">Margen</th><th>Estado</th></tr></thead>
+            <tbody id="tbInv"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ESTADÍSTICAS ============ -->
+      <section class="vista" id="v-est">
+        <div class="kpis" id="kpisEst"></div>
+        <div class="tarjeta" style="margin-bottom:18px">
+          <div class="tj-tit">
+            <div><h3>Ventas de la semana</h3><p>Los sábados vendes 38 % más que el promedio</p></div>
+            <span class="etq ok">+12 % vs. semana pasada</span>
+          </div>
+          <div class="graf"><div class="barras" id="barras"></div></div>
+        </div>
+        <div class="tres">
+          <div class="tarjeta">
+            <div class="tj-tit"><div><h3>Lo que más deja</h3><p>Ordenado por ganancia, no por volumen</p></div></div>
+            <div style="overflow-x:auto">
+              <table><thead><tr><th>Producto</th><th class="num">Piezas</th><th class="num">Vendido</th><th class="num">Ganancia</th></tr></thead>
+              <tbody id="tbTop"></tbody></table>
+            </div>
+          </div>
+          <div class="tarjeta">
+            <div class="tj-tit"><div><h3>Lo que viene</h3><p>Pronóstico por fecha y evento</p></div></div>
+            <div style="padding:6px 0"><table><tbody id="tbEventos"></tbody></table></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PRECIOS ============ -->
+      <section class="vista" id="v-pre">
+        <div class="aviso" style="background:var(--verde-claro);border-color:#a7d9d0;color:var(--verde-osc)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 12a9 9 0 1 1-6.2-8.6"/><path d="m9 11 3 3L22 4"/></svg>
+          <span>El sistema revisa solo los precios de <b>Soriana</b>, <b>Bodega Aurrerá</b> y <b>Abarrotera Merza</b>. Última revisión: hoy a las 6:00 a.m.</span>
+        </div>
+        <div class="tarjeta">
+          <div class="tj-tit">
+            <div><h3>Cómo andan tus precios</h3><p>Verde: competitivo · Amarillo: puedes subir · Rojo: estás caro</p></div>
+            <span class="etq al" id="nAjustes"></span>
+          </div>
+          <div style="overflow-x:auto">
+            <table><thead><tr><th>Producto</th><th class="num">Tu precio</th><th class="num">Soriana</th><th class="num">B. Aurrerá</th><th class="num">Merza</th><th>Cómo andas</th><th>Sugerencia</th></tr></thead>
+            <tbody id="tbPrecios"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CORTE DE CAJA ============ -->
+      <section class="vista" id="v-cor">
+        <div class="corte">
+          <div class="tarjeta">
+            <div class="tj-tit"><div><h3>Corte de caja</h3><p>Cuenta el dinero y el sistema te dice si cuadra</p></div></div>
+            <div style="padding:18px">
+              <div class="lin"><span>Fondo con el que abriste</span><span id="cFondo">$500.00</span></div>
+              <div class="lin"><span>Ventas de contado registradas</span><span id="cVentas">$4,218.50</span></div>
+              <div class="lin"><span>Ventas fiadas (no entran a caja)</span><span id="cFiado">$346.00</span></div>
+              <div class="lin"><span>Salidas y gastos</span><span id="cGastos">$280.00</span></div>
+              <div class="lin tot"><span>Debería haber</span><span id="cDebe">$4,438.50</span></div>
+
+              <div class="campo" style="margin-top:20px">
+                <label for="contado">¿Cuánto dinero contaste en la caja?</label>
+                <input type="number" id="contado" placeholder="0.00" step="0.50" inputmode="decimal">
+              </div>
+              <button class="btn" onclick="cuadrar()">Comparar</button>
+              <div class="result" id="resCorte"></div>
+            </div>
+          </div>
+          <div class="sep"></div>
+          <div class="tarjeta">
+            <div class="tj-tit"><div><h3>Cortes anteriores</h3><p>Aquí se ven los patrones</p></div></div>
+            <div style="overflow-x:auto">
+              <table><thead><tr><th>Día</th><th class="num">Debía haber</th><th class="num">Hubo</th><th class="num">Diferencia</th><th>Turno</th></tr></thead>
+              <tbody id="tbCortes"></tbody></table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<nav class="tabs-movil" id="tabsMovil"></nav>
+
+<div class="capa" id="capa">
+  <div class="modal">
+    <div class="mcab">
+      <div class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6 9 17l-5-5"/></svg></div>
+      <h3>Venta registrada</h3>
+      <p id="mTicket">Ticket T0000001</p>
+    </div>
+    <div class="mcuerpo" id="mCuerpo"></div>
+    <div class="mpie"><button class="btn" onclick="cerrarModal()">Listo</button></div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ====================================================================
+   DATOS DE DEMOSTRACIÓN
+   Todo lo de aquí es ficticio. En el sistema real, estos arreglos se
+   reemplazan por lo que devuelve la capa oro del pipeline de datos.
+   ==================================================================== */
+
+const PRODUCTOS = [
+  {id:1,  n:'Coca-Cola 600 ml',       ico:'🥤', p:22,   c:17,    stock:48, min:24},
+  {id:2,  n:'Sabritas 45 g',          ico:'🥔', p:20,   c:15.5,  stock:36, min:20},
+  {id:3,  n:'Pan Bimbo grande',       ico:'🍞', p:48,   c:40,    stock:9,  min:12},
+  {id:4,  n:'Leche Lala 1 L',         ico:'🥛', p:30,   c:26,    stock:22, min:18},
+  {id:5,  n:'Huevo blanco 1 kg',      ico:'🥚', p:48,   c:42,    stock:14, min:10},
+  {id:6,  n:'Maseca 1 kg',            ico:'🌽', p:26,   c:22,    stock:31, min:15},
+  {id:7,  n:'Aceite 123 · 1 L',       ico:'🫒', p:45,   c:39,    stock:17, min:12},
+  {id:8,  n:'Frijol bayo 1 kg',       ico:'🫘', p:38,   c:32,    stock:25, min:15},
+  {id:9,  n:'Arroz Morelos 1 kg',     ico:'🍚', p:32,   c:27,    stock:28, min:15},
+  {id:10, n:'Azúcar estándar 1 kg',   ico:'🧂', p:29,   c:25,    stock:19, min:15},
+  {id:11, n:'Atún Dolores',           ico:'🐟', p:23,   c:19,    stock:42, min:20},
+  {id:12, n:'Sopa Maruchan',          ico:'🍜', p:19,   c:15,    stock:56, min:24},
+  {id:13, n:'Gansito Marinela',       ico:'🍫', p:20,   c:16,    stock:27, min:18},
+  {id:14, n:'Jabón Zote 400 g',       ico:'🧼', p:26,   c:22,    stock:16, min:10},
+  {id:15, n:'Papel Pétalo 4 rollos',  ico:'🧻', p:38,   c:32,    stock:11, min:12},
+  {id:16, n:'Cerveza Corona 355',     ico:'🍺', p:25,   c:20,    stock:62, min:36},
+  {id:17, n:'Sal La Fina 1 kg',       ico:'🧂', p:18,   c:14,    stock:23, min:12},
+  {id:18, n:'Nescafé 50 g',           ico:'☕', p:68,   c:59,    stock:8,  min:8},
+  {id:19, n:'Galletas Marías',        ico:'🍪', p:22,   c:18,    stock:34, min:18},
+  {id:20, n:'Salsa Valentina 370',    ico:'🌶️', p:26,  c:21,    stock:29, min:15},
+];
+
+const CADUCA = [
+  {n:'Leche Lala 1 L',        lote:'L-4471', pz:6,  dias:2,  val:156},
+  {n:'Pan Bimbo grande',      lote:'L-2290', pz:4,  dias:3,  val:160},
+  {n:'Yogurt Danone 1 kg',    lote:'L-8812', pz:5,  dias:5,  val:245},
+  {n:'Jamón FUD 250 g',       lote:'L-3307', pz:3,  dias:7,  val:171},
+  {n:'Crema Lala 450 ml',     lote:'L-5520', pz:7,  dias:11, val:322},
+];
+
+const SEMANA = [
+  {d:'Lun', f:'24',  v:3180},
+  {d:'Mar', f:'25',  v:2940},
+  {d:'Mié', f:'26',  v:3420},
+  {d:'Jue', f:'27',  v:3760},
+  {d:'Vie', f:'28',  v:4890},
+  {d:'Sáb', f:'29',  v:6240},
+  {d:'Dom', f:'30',  v:4218},
+];
+
+const TOP = [
+  {n:'Cerveza Corona 355',  pz:184, v:4600, g:920},
+  {n:'Coca-Cola 600 ml',    pz:212, v:4664, g:1060},
+  {n:'Sopa Maruchan',       pz:168, v:3192, g:672},
+  {n:'Sabritas 45 g',       pz:142, v:2840, g:639},
+  {n:'Huevo blanco 1 kg',   pz:76,  v:3648, g:456},
+  {n:'Pan Bimbo grande',    pz:58,  v:2784, g:464},
+];
+
+const EVENTOS = [
+  {f:'Mar 1 dic',  e:'Quincena',              s:'Sube el surtido 20 %',       t:'al'},
+  {f:'Vie 4 dic',  e:'Día de pago semanal',   s:'Refresco y botana',          t:'al'},
+  {f:'Sáb 5 dic',  e:'Cabalgata',             s:'Cerveza y hielo ×1.8',       t:'ur'},
+  {f:'Jue 11 dic', e:'Posadas',               s:'Dulces, piñatas, ponche',    t:'al'},
+  {f:'Mié 24 dic', e:'Nochebuena',            s:'Pico más alto del año',      t:'ur'},
+];
+
+const PRECIOS = [
+  {n:'Coca-Cola 600 ml',      tu:22, so:21.50, ba:21,    me:19.80},
+  {n:'Leche Lala 1 L',        tu:30, so:31,    ba:30.50, me:27.90},
+  {n:'Maseca 1 kg',           tu:26, so:27.50, ba:26.90, me:23.50},
+  {n:'Aceite 123 · 1 L',      tu:45, so:43,    ba:42.50, me:39.90},
+  {n:'Huevo blanco 1 kg',     tu:48, so:49.90, ba:48.50, me:44},
+  {n:'Papel Pétalo 4 rollos', tu:38, so:36.50, ba:35.90, me:33},
+  {n:'Frijol bayo 1 kg',      tu:38, so:39.50, ba:38.90, me:35},
+  {n:'Atún Dolores',          tu:23, so:24.50, ba:23.90, me:21},
+];
+
+const CORTES = [
+  {d:'Sáb 29 nov', debe:6240, hubo:6240, turno:'Doña Mari'},
+  {d:'Vie 28 nov', debe:4890, hubo:4712, turno:'Ayudante'},
+  {d:'Jue 27 nov', debe:3760, hubo:3760, turno:'Doña Mari'},
+  {d:'Mié 26 nov', debe:3420, hubo:3265, turno:'Ayudante'},
+  {d:'Mar 25 nov', debe:2940, hubo:2940, turno:'Doña Mari'},
+];
+
+const VISTAS = [
+  {id:'pos', t:'Punto de venta',  s:'Cobra rápido y el inventario se descuenta solo',       ico:'<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>', m:'Vender'},
+  {id:'inv', t:'Inventario',      s:'Qué tienes, qué se acaba y qué está por caducar',      ico:'<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>', m:'Inventario'},
+  {id:'est', t:'Estadísticas',    s:'Cuánto vendes, qué te deja más y qué viene',           ico:'<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/>', m:'Números'},
+  {id:'pre', t:'Precios',         s:'Cómo andas contra Soriana, Aurrerá y Merza',           ico:'<path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>', m:'Precios'},
+  {id:'cor', t:'Corte de caja',   s:'Si falta dinero, aquí se ve y se ve de dónde',         ico:'<rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/>', m:'Caja'},
+];
+
+/* ==================== Utilidades ==================== */
+const $ = s => document.querySelector(s);
+const pesos = n => '$' + n.toLocaleString('es-MX', {minimumFractionDigits:2, maximumFractionDigits:2});
+const pesos0 = n => '$' + n.toLocaleString('es-MX', {maximumFractionDigits:0});
+const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+
+let carrito = [];
+let formaPago = 'contado';
+let folio = 1;
+
+/* ==================== Navegación ==================== */
+function construirNav(){
+  $('#nav').innerHTML = VISTAS.map((v,i) =>
+    `<button class="${i===0?'on':''}" data-v="${v.id}" onclick="ir('${v.id}')">${svg(v.ico)}<span>${v.t}</span></button>`
+  ).join('');
+  $('#tabsMovil').innerHTML = VISTAS.map((v,i) =>
+    `<button class="${i===0?'on':''}" data-v="${v.id}" onclick="ir('${v.id}')">${svg(v.ico)}<span>${v.m}</span></button>`
+  ).join('');
+}
+
+function ir(id){
+  document.querySelectorAll('.vista').forEach(s => s.classList.toggle('on', s.id === 'v'+'-'+id));
+  document.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === id));
+  const v = VISTAS.find(x => x.id === id);
+  $('#titulo').textContent = v.t;
+  $('#subtitulo').textContent = v.s;
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+/* ==================== Punto de venta ==================== */
+function pintarProductos(filtro=''){
+  const f = filtro.trim().toLowerCase();
+  const lista = PRODUCTOS.filter(p => p.n.toLowerCase().includes(f));
+  $('#rejilla').innerHTML = lista.length ? lista.map(p => `
+    <button class="art ${p.stock<=0?'sin':''}" onclick="agregar(${p.id})">
+      <div class="ico">${p.ico}</div>
+      <div class="nm">${p.n}</div>
+      <div class="pr">${pesos(p.p)}</div>
+      <div class="st">${p.stock>0 ? p.stock+' en tienda' : 'Agotado'}</div>
+    </button>`).join('')
+    : `<p style="color:var(--tinta-3);font-size:13.5px;padding:20px 2px">No encontré "${filtro}".</p>`;
+}
+
+function agregar(id){
+  const p = PRODUCTOS.find(x => x.id === id);
+  if(!p || p.stock <= 0) return;
+  const r = carrito.find(x => x.id === id);
+  if(r){ if(r.q < p.stock) r.q++; } else { carrito.push({id, q:1}); }
+  pintarTicket();
+}
+
+function quitar(id){
+  const r = carrito.find(x => x.id === id);
+  if(!r) return;
+  r.q--;
+  if(r.q <= 0) carrito = carrito.filter(x => x.id !== id);
+  pintarTicket();
+}
+
+function limpiar(){ carrito = []; pintarTicket(); }
+
+function pago(t){
+  formaPago = t;
+  document.querySelectorAll('.pg').forEach(b => b.classList.toggle('on', b.dataset.pago === t));
+}
+
+function totales(){
+  let total = 0, gana = 0, piezas = 0;
+  carrito.forEach(r => {
+    const p = PRODUCTOS.find(x => x.id === r.id);
+    total  += p.p * r.q;
+    gana   += (p.p - p.c) * r.q;
+    piezas += r.q;
+  });
+  return {total, gana, piezas};
+}
+
+function pintarTicket(){
+  const cont = $('#tkLista');
+  if(!carrito.length){
+    cont.innerHTML = '<div class="tk-vacio">Toca un producto para agregarlo</div>';
+  } else {
+    cont.innerHTML = carrito.map(r => {
+      const p = PRODUCTOS.find(x => x.id === r.id);
+      return `<div class="renglon">
+        <div class="inf"><div class="nm">${p.ico} ${p.n}</div><div class="du">${pesos(p.p)} c/u</div></div>
+        <div class="cant">
+          <button onclick="quitar(${p.id})">−</button>
+          <span>${r.q}</span>
+          <button onclick="agregar(${p.id})">+</button>
+        </div>
+        <div class="im">${pesos(p.p * r.q)}</div>
+      </div>`;
+    }).join('');
+  }
+  const t = totales();
+  $('#nArt').textContent  = t.piezas;
+  $('#gana').textContent  = pesos(t.gana);
+  $('#total').textContent = pesos(t.total);
+  $('#btnCobrar').disabled = !carrito.length;
+  $('#btnCobrar').textContent = carrito.length ? `Cobrar ${pesos(t.total)}` : 'Cobrar';
+}
+
+function cobrar(){
+  if(!carrito.length) return;
+  const t = totales();
+  const detalle = carrito.map(r => {
+    const p = PRODUCTOS.find(x => x.id === r.id);
+    return `<div class="lin"><span>${r.q} × ${p.n}</span><span>${pesos(p.p*r.q)}</span></div>`;
+  }).join('');
+
+  $('#mTicket').textContent = 'Ticket T' + String(folio).padStart(7,'0') + ' · ' + (formaPago === 'fiado' ? 'Fiado' : 'Contado');
+  $('#mCuerpo').innerHTML = detalle +
+    `<div class="lin tot"><span>Total</span><span>${pesos(t.total)}</span></div>
+     <div class="lin" style="margin-top:8px;color:var(--verde);font-weight:600"><span>Ganancia</span><span>${pesos(t.gana)}</span></div>`;
+  $('#capa').classList.add('on');
+
+  // Descuenta del inventario, igual que lo haría el sistema real
+  carrito.forEach(r => { PRODUCTOS.find(x => x.id === r.id).stock -= r.q; });
+  folio++;
+  carrito = [];
+  pintarTicket();
+  pintarProductos($('#busca').value);
+  pintarInventario();
+}
+
+function cerrarModal(){ $('#capa').classList.remove('on'); }
+
+/* ==================== Inventario ==================== */
+function pintarInventario(){
+  const bajos  = PRODUCTOS.filter(p => p.stock < p.min).length;
+  const valor  = PRODUCTOS.reduce((s,p) => s + p.c * p.stock, 0);
+  const riesgo = CADUCA.reduce((s,c) => s + c.val, 0);
+
+  $('#kpisInv').innerHTML = `
+    ${kpi('Productos registrados', PRODUCTOS.length, 'Se descuentan solos al vender', 'neutro')}
+    ${kpi('Por resurtir', bajos, bajos ? 'Ya están abajo del mínimo' : 'Todo en nivel', bajos ? 'baja' : 'sube')}
+    ${kpi('Invertido en mercancía', pesos0(valor), 'A precio de costo', 'neutro')}
+    ${kpi('En riesgo por caducidad', pesos0(riesgo), 'Si no se vende, se pierde', 'baja')}`;
+
+  $('#nCaduca').textContent = CADUCA.length + ' productos';
+  $('#tbCaduca').innerHTML = CADUCA.map(c => {
+    const t = c.dias <= 3 ? 'ur' : c.dias <= 7 ? 'al' : 'ok';
+    const sug = c.dias <= 3 ? 'Oferta 2×1 hoy' : c.dias <= 7 ? 'Bajar 20 % y ponerlo al frente' : 'Vigilar';
+    return `<tr>
+      <td class="prod-nom">${c.n}</td>
+      <td style="color:var(--tinta-3);font-size:12.5px">${c.lote}</td>
+      <td class="num">${c.pz}</td>
+      <td><span class="etq ${t}">${c.dias} ${c.dias===1?'día':'días'}</span></td>
+      <td class="num">${pesos(c.val)}</td>
+      <td style="font-size:12.5px;color:var(--tinta-2)">${sug}</td>
+    </tr>`;
+  }).join('');
+
+  $('#tbInv').innerHTML = PRODUCTOS.map(p => {
+    const pc    = Math.min(100, Math.round(p.stock / (p.min*2) * 100));
+    const clase = p.stock < p.min ? 'bajo' : p.stock < p.min*1.4 ? 'medio' : '';
+    const etq   = p.stock < p.min
+      ? '<span class="etq ur">Resurtir</span>'
+      : p.stock < p.min*1.4 ? '<span class="etq al">Poco</span>' : '<span class="etq ok">Bien</span>';
+    const margen = Math.round((p.p - p.c) / p.p * 100);
+    return `<tr>
+      <td class="prod-nom">${p.ico} ${p.n}<div class="mini">Mínimo: ${p.min}</div></td>
+      <td class="num" style="font-weight:600">${p.stock}</td>
+      <td style="min-width:92px"><div class="pbar"><i class="${clase}" style="width:${pc}%"></i></div></td>
+      <td class="num">${pesos(p.p)}</td>
+      <td class="num" style="color:var(--verde);font-weight:600">${margen} %</td>
+      <td>${etq}</td>
+    </tr>`;
+  }).join('');
+}
+
+function kpi(et, vl, nt, clase){
+  return `<div class="kpi"><div class="et">${et}</div><div class="vl">${vl}</div><div class="nt ${clase}">${nt}</div></div>`;
+}
+
+/* ==================== Estadísticas ==================== */
+function pintarEstadisticas(){
+  const totalSem = SEMANA.reduce((s,d) => s + d.v, 0);
+  const prom     = Math.round(totalSem / SEMANA.length);
+  const ganaSem  = Math.round(totalSem * 0.206);
+  const mejor    = SEMANA.reduce((a,b) => b.v > a.v ? b : a);
+
+  $('#kpisEst').innerHTML = `
+    ${kpi('Vendido esta semana', pesos0(totalSem), '+12 % vs. semana pasada', 'sube')}
+    ${kpi('Ganancia estimada', pesos0(ganaSem), 'Margen promedio 20.6 %', 'sube')}
+    ${kpi('Promedio diario', pesos0(prom), 'Tu piso para comparar', 'neutro')}
+    ${kpi('Tu mejor día', mejor.d + ' ' + mejor.f, pesos0(mejor.v) + ' en un día', 'sube')}`;
+
+  const max = Math.max(...SEMANA.map(d => d.v));
+  $('#barras').innerHTML = SEMANA.map(d => {
+    const alt = Math.round(d.v / max * 100);
+    return `<div class="col">
+      <div class="bar ${d.v===max?'alto':''}" style="height:${alt}%" data-v="${pesos0(d.v)}"></div>
+      <div class="dia">${d.d}<b>${pesos0(d.v)}</b></div>
+    </div>`;
+  }).join('');
+
+  $('#tbTop').innerHTML = TOP.sort((a,b) => b.g - a.g).map((t,i) => `<tr>
+    <td class="prod-nom"><span style="color:var(--tinta-3);font-size:12px;margin-right:7px">${i+1}</span>${t.n}</td>
+    <td class="num">${t.pz}</td>
+    <td class="num">${pesos0(t.v)}</td>
+    <td class="num" style="color:var(--verde);font-weight:600">${pesos0(t.g)}</td>
+  </tr>`).join('');
+
+  $('#tbEventos').innerHTML = EVENTOS.map(e => `<tr>
+    <td style="white-space:nowrap;font-size:12.5px;color:var(--tinta-2)">${e.f}</td>
+    <td class="prod-nom">${e.e}<div class="mini">${e.s}</div></td>
+    <td style="text-align:right"><span class="etq ${e.t}">${e.t==='ur'?'Fuerte':'Medio'}</span></td>
+  </tr>`).join('');
+}
+
+/* ==================== Precios ==================== */
+function pintarPrecios(){
+  let ajustes = 0;
+  $('#tbPrecios').innerHTML = PRECIOS.map(p => {
+    const mercado = (p.so + p.ba + p.me) / 3;
+    const dif     = (p.tu - mercado) / mercado * 100;
+    let color, texto, sug;
+    if(dif > 6){
+      color = 'var(--rojo)';  texto = `${dif.toFixed(0)} % arriba`;
+      sug = `Bajar a ${pesos(Math.round(mercado*1.03*2)/2)}`; ajustes++;
+    } else if(dif < -4){
+      color = 'var(--amarillo)'; texto = `${Math.abs(dif).toFixed(0)} % abajo`;
+      sug = `Puedes subir a ${pesos(Math.round(mercado*0.99*2)/2)}`; ajustes++;
+    } else {
+      color = 'var(--verde)'; texto = 'Competitivo'; sug = 'Déjalo así';
+    }
+    return `<tr>
+      <td class="prod-nom">${p.n}</td>
+      <td class="num" style="font-weight:600">${pesos(p.tu)}</td>
+      <td class="num" style="color:var(--tinta-2)">${pesos(p.so)}</td>
+      <td class="num" style="color:var(--tinta-2)">${pesos(p.ba)}</td>
+      <td class="num" style="color:var(--tinta-2)">${pesos(p.me)}</td>
+      <td><span class="semaforo" style="color:${color}"><span class="bolita" style="background:${color}"></span>${texto}</span></td>
+      <td style="font-size:12.5px;color:var(--tinta-2)">${sug}</td>
+    </tr>`;
+  }).join('');
+  $('#nAjustes').textContent = ajustes + ' por ajustar';
+}
+
+/* ==================== Corte de caja ==================== */
+const FONDO = 500, VENTAS_CONTADO = 4218.50, GASTOS = 280;
+const DEBE = FONDO + VENTAS_CONTADO - GASTOS;
+
+function cuadrar(){
+  const v = parseFloat($('#contado').value);
+  const caja = $('#resCorte');
+  if(isNaN(v)){
+    caja.className = 'result mal on';
+    caja.innerHTML = '<h4>Falta el dato</h4><p>Escribe cuánto dinero contaste para poder comparar.</p>';
+    return;
+  }
+  const dif = v - DEBE;
+  if(Math.abs(dif) < 1){
+    caja.className = 'result bien on';
+    caja.innerHTML = `<h4>Cuadra</h4>
+      <div class="cifra" style="color:var(--verde)">${pesos(0)}</div>
+      <p>El dinero contado coincide con lo que registró el sistema. No hay faltante ni sobrante.</p>`;
+  } else if(dif < 0){
+    const alMes = Math.abs(dif) * 26;
+    caja.className = 'result mal on';
+    caja.innerHTML = `<h4>Falta dinero</h4>
+      <div class="cifra" style="color:var(--rojo)">−${pesos(Math.abs(dif))}</div>
+      <p>El sistema registró ${pesos(DEBE)} y contaste ${pesos(v)}.<br>
+      Si esto pasara todos los días, serían <b>${pesos0(alMes)} al mes</b>.<br>
+      Revisa el turno: el sistema guarda quién estuvo en caja a cada hora.</p>`;
+  } else {
+    caja.className = 'result mal on';
+    caja.innerHTML = `<h4>Sobra dinero</h4>
+      <div class="cifra" style="color:var(--amarillo)">+${pesos(dif)}</div>
+      <p>Hay ${pesos(dif)} de más. Suele ser una venta que no se registró o un cambio mal dado.</p>`;
+  }
+}
+
+function pintarCortes(){
+  $('#cFondo').textContent  = pesos(FONDO);
+  $('#cVentas').textContent = pesos(VENTAS_CONTADO);
+  $('#cGastos').textContent = pesos(GASTOS);
+  $('#cDebe').textContent   = pesos(DEBE);
+
+  $('#tbCortes').innerHTML = CORTES.map(c => {
+    const d = c.hubo - c.debe;
+    const color = d === 0 ? 'var(--verde)' : 'var(--rojo)';
+    return `<tr>
+      <td class="prod-nom">${c.d}</td>
+      <td class="num" style="color:var(--tinta-2)">${pesos0(c.debe)}</td>
+      <td class="num">${pesos0(c.hubo)}</td>
+      <td class="num" style="color:${color};font-weight:600">${d===0 ? '—' : pesos(d)}</td>
+      <td style="font-size:12.5px;color:var(--tinta-2)">${c.turno}</td>
+    </tr>`;
+  }).join('');
+}
+
+/* ==================== Arranque ==================== */
+function fecha(){
+  const f = new Date();
+  $('#fechaHoy').textContent = f.toLocaleDateString('es-MX', {weekday:'long', day:'numeric', month:'long'});
+}
+
+construirNav();
+fecha();
+pintarProductos();
+pintarTicket();
+pintarInventario();
+pintarEstadisticas();
+pintarPrecios();
+pintarCortes();
+
+$('#busca').addEventListener('input', e => pintarProductos(e.target.value));
+$('#capa').addEventListener('click', e => { if(e.target.id === 'capa') cerrarModal(); });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') cerrarModal(); });
+</script>
+</body>
+</html>

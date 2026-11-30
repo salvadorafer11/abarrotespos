@@ -1,0 +1,21 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+Copyright (c) 2026 Equipo AbarrotesPOS — TecNM campus Colima
+
+Eres libre de compartir y adaptar este material para cualquier propósito, incluso
+comercial, siempre que des el crédito correspondiente.
+
+Texto completo de la licencia: https://creativecommons.org/licenses/by/4.0/legalcode.es
+
+ATRIBUCIÓN DE TERCEROS
+----------------------
+Las columnas de clima (temp_max_c, lluvia_mm) de `ventas_diarias.csv` provienen de
+Open-Meteo (https://open-meteo.com), publicadas bajo CC BY 4.0. Si reutilizas esas
+columnas, conserva también esa atribución.
+
+NO INCLUIDO
+-----------
+Este paquete NO contiene datos derivados de OpenStreetMap. La tabla de competencia
+geográfica del proyecto se deriva de OSM, que se publica bajo ODbL, licencia que exige
+compartir las obras derivadas bajo los mismos términos y por lo tanto no puede
+redistribuirse dentro de un paquete CC BY 4.0.

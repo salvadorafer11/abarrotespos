@@ -1,0 +1,83 @@
+{
+  "generado": "2026-11-30",
+  "licencia": "CC BY 4.0",
+  "tablas": {
+    "ventas_diarias": {
+      "filas": 684,
+      "columnas": [
+        "fecha",
+        "evento",
+        "fuente",
+        "archivo_bronce",
+        "capturado_utc",
+        "tickets",
+        "piezas",
+        "venta",
+        "ganancia",
+        "venta_fiado",
+        "dia_semana",
+        "temp_max_c",
+        "lluvia_mm"
+      ]
+    },
+    "ventas_producto_mes": {
+      "filas": 575,
+      "columnas": [
+        "mes",
+        "producto",
+        "categoria",
+        "fuente",
+        "archivo_bronce",
+        "capturado_utc",
+        "piezas",
+        "venta",
+        "ganancia"
+      ]
+    },
+    "margen_por_producto": {
+      "filas": 25,
+      "columnas": [
+        "producto",
+        "categoria",
+        "fuente",
+        "archivo_bronce",
+        "capturado_utc",
+        "piezas",
+        "tickets",
+        "venta",
+        "ganancia",
+        "margen_pct"
+      ]
+    },
+    "ventas_por_evento": {
+      "filas": 4,
+      "columnas": [
+        "evento",
+        "fuente",
+        "archivo_bronce",
+        "capturado_utc",
+        "dias",
+        "venta_total",
+        "venta_promedio_dia",
+        "ganancia_total"
+      ]
+    },
+    "ventas_por_dia_semana": {
+      "filas": 7,
+      "columnas": [
+        "dia_semana",
+        "fuente",
+        "archivo_bronce",
+        "capturado_utc",
+        "dias",
+        "venta_promedio",
+        "ganancia_promedio"
+      ]
+    }
+  },
+  "excluidas": {
+    "fiados_por_cliente": "información de deuda por cliente; minimización de datos",
+    "competencia_tienda_piloto": "derivada de OpenStreetMap (ODbL), incompatible con CC BY 4.0"
+  },
+  "naturaleza": "ventas sinteticas (semilla 42)"
+}
