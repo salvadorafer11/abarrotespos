@@ -8,3 +8,4 @@ scipy>=1.11
 statsmodels>=0.14
 matplotlib>=3.8
 geopandas>=1.0  # union espacial (J2): sjoin/buffer en EPSG:6372
+pillow>=10  # fotos de productos: validar las descargadas y limpiar las que sube el dueño
