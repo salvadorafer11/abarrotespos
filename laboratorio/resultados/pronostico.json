@@ -1,0 +1,159 @@
+{
+  "n_dias": 684,
+  "desde": "2025-01-01",
+  "hasta": "2026-11-15",
+  "dias_prueba": 28,
+  "venta_promedio_dia": 8939.473684210527,
+  "fuente": "pos_demo (sintética)",
+  "descomposicion": {
+    "corr_nivel_amplitud": 0.43374010995687534,
+    "resid_rel_aditivo": 0.08774388387165602,
+    "resid_rel_multiplicativo": 0.08241508383885988,
+    "modelo": "multiplicative"
+  },
+  "factor_estacional_dia": {
+    "lun": 0.9345,
+    "mar": 0.938,
+    "mie": 0.9369,
+    "jue": 0.9226,
+    "vie": 0.9283,
+    "sab": 1.1708,
+    "dom": 1.1689
+  },
+  "dickey_fuller": {
+    "nivel": {
+      "estadistico": -4.895891213359293,
+      "p": 3.552230735587464e-05
+    },
+    "diferencia_estacional": {
+      "estadistico": -8.634936355199672,
+      "p": 5.624006920027353e-14
+    }
+  },
+  "comparacion": [
+    {
+      "modelo": "SARIMAX (SARIMA + quincena y eventos)",
+      "MAE": 462.9687,
+      "RMSE": 552.0533,
+      "MAPE_%": 5.6136,
+      "ljung_box_p_lag14": 0.0007,
+      "residuos_ruido_blanco": false
+    },
+    {
+      "modelo": "Regresión con calendario (ARIMAX 0,0,0)",
+      "MAE": 494.1236,
+      "RMSE": 587.7141,
+      "MAPE_%": 6.0629,
+      "ljung_box_p_lag14": 0.3557,
+      "residuos_ruido_blanco": true
+    },
+    {
+      "modelo": "SARIMA",
+      "MAE": 709.7316,
+      "RMSE": 880.2389,
+      "MAPE_%": 8.6453,
+      "ljung_box_p_lag14": 0.0014,
+      "residuos_ruido_blanco": false
+    },
+    {
+      "modelo": "Holt-Winters",
+      "MAE": 680.2205,
+      "RMSE": 950.569,
+      "MAPE_%": 7.3588,
+      "ljung_box_p_lag14": 0.0,
+      "residuos_ruido_blanco": false
+    },
+    {
+      "modelo": "Holt (tendencia amortiguada)",
+      "MAE": 1439.4361,
+      "RMSE": 1568.4364,
+      "MAPE_%": 17.3883,
+      "ljung_box_p_lag14": 0.0,
+      "residuos_ruido_blanco": false
+    },
+    {
+      "modelo": "Suavizamiento simple",
+      "MAE": 1439.5902,
+      "RMSE": 1568.5663,
+      "MAPE_%": 17.3908,
+      "ljung_box_p_lag14": 0.0,
+      "residuos_ruido_blanco": false
+    }
+  ],
+  "parametros": {
+    "SARIMAX (SARIMA + quincena y eventos)": {
+      "orden": [
+        2,
+        1,
+        2
+      ],
+      "orden_estacional": [
+        1,
+        0,
+        1,
+        7
+      ],
+      "AIC": 10578.8289,
+      "efecto_quincena_$": 1706.1892
+    },
+    "Regresión con calendario (ARIMAX 0,0,0)": {
+      "efectos_$": {
+        "intercept": 7901.3,
+        "quincena": 1678.2,
+        "cabalgata": 7739.4,
+        "fiestas": 3634.6,
+        "navidad": 2490.2,
+        "mar": 50.5,
+        "mie": 38.7,
+        "jue": -83.8,
+        "vie": -18.1,
+        "sab": 2115.5,
+        "dom": 2039.3
+      }
+    },
+    "SARIMA": {
+      "orden": [
+        2,
+        1,
+        2
+      ],
+      "orden_estacional": [
+        1,
+        0,
+        1,
+        7
+      ],
+      "AIC": 10893.73
+    },
+    "Holt-Winters": {
+      "alpha": 0.53,
+      "beta": 0.0,
+      "gamma": 0.0,
+      "phi": 0.8595,
+      "estacionalidad": "multiplicativa"
+    },
+    "Holt (tendencia amortiguada)": {
+      "alpha": 0.1906,
+      "beta": 0.0,
+      "phi": 0.9629
+    },
+    "Suavizamiento simple": {
+      "alpha": 0.1919
+    }
+  },
+  "ganador": "Regresión con calendario (ARIMAX 0,0,0)",
+  "ljung_box": {
+    "lag_7": {
+      "Q": 4.910753259581555,
+      "p": 0.6708535789187298
+    },
+    "lag_14": {
+      "Q": 15.333652117101066,
+      "p": 0.35573371236195706
+    }
+  },
+  "pronostico": {
+    "total_14_dias": 120580.56,
+    "ancho_medio_intervalo": 2183.6114285714284
+  }
+}

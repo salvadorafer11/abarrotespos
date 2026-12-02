@@ -12,6 +12,7 @@ Cada tarjeta tiene título de una línea, nota de una línea y gráfica de altur
 las tarjetas de una misma fila midan lo mismo.
 """
 
+import json
 import sys
 from base64 import b64encode
 from datetime import datetime
@@ -27,6 +28,7 @@ import streamlit as st
 RAIZ = Path(__file__).resolve().parents[1]
 ORO = RAIZ / "data" / "oro"
 PLATA = RAIZ / "data" / "plata"
+RESULTADOS = RAIZ / "laboratorio" / "resultados"
 sys.path.insert(0, str(RAIZ))
 from extractores import imagenes_productos as fotos  # noqa: E402
 from extractores.config import OFF_ATRIBUCION, RADIO_COMPETENCIA_M, TIENDA_PILOTO  # noqa: E402
@@ -91,6 +93,8 @@ VISTAS = {
                     "Tiendas alrededor de la tienda piloto y la más cercana."),
     "clima": ("Clima y crédito", "clima", "Clima y crédito",
               "Cómo cambia la venta con el calor y quién debe más fiado."),
+    "analisis": ("Pronóstico", "serie", "Pronóstico y qué mueve tu venta",
+                 "Cuánto vas a vender las próximas dos semanas y qué días cambian todo."),
 }
 # Iconos (Heroicons, MIT).
 ICONOS = {
@@ -1121,7 +1125,8 @@ if vista == "inicio":
                     "precios": f"Más caro en {caros} productos",
                     "catalogo": f"{con_foto} de {len(catalogo)} con foto",
                     "competencia": f"{len(tiendas)} tiendas en la zona",
-                    "clima": f"{len(fiados)} clientes con fiado"}
+                    "clima": f"{len(fiados)} clientes con fiado",
+                    "analisis": "Próximas 2 semanas, con margen"}
     html('<div class="accesos">' + "".join(
         f'<a class="card acceso" {ir(c)}><span class="chip-icono">{icono(VISTAS[c][1])}</span>'
         f'<b>{VISTAS[c][2]}</b><p>{VISTAS[c][3]}</p><span class="dato">{dato}</span>'
@@ -1913,6 +1918,59 @@ elif vista == "clima":
             vacio("clientes", "Sin ventas a fiado",
                   "Cuando registres ventas a fiado, aquí aparecerán los clientes que más deben.")
     pasos("clima")
+
+elif vista == "analisis":
+    cabecera_vista("analisis")
+    pron = leer(RESULTADOS / "pronostico_14dias.csv")
+    info_p = (json.loads((RESULTADOS / "pronostico.json").read_text(encoding="utf-8"))
+              if (RESULTADOS / "pronostico.json").exists() else {})
+    info_m = (json.loads((RESULTADOS / "multivariado.json").read_text(encoding="utf-8"))
+              if (RESULTADOS / "multivariado.json").exists() else {})
+    col_p, col_m = st.columns(2, gap="medium")
+    with col_p, st.container(border=True, key="tarjeta_pronostico"):
+        titulo_tarjeta("serie", "Venta esperada las próximas 2 semanas",
+                       "Línea: lo más probable · banda: entre qué valores cae 95 de cada 100 veces",
+                       (pron, "pronostico_14dias.csv") if len(pron) else None)
+        if len(pron):
+            pron["fecha"] = pd.to_datetime(pron["fecha"])
+            base = alt.Chart(pron).encode(x=alt.X("fecha:T", title=None,
+                                                  axis=alt.Axis(format="%d %b")))
+            banda = base.mark_area(opacity=0.25, color=AZUL).encode(
+                y=alt.Y("minimo_95:Q", title=None, axis=alt.Axis(format="$,.0f")),
+                y2="maximo_95:Q")
+            linea = base.mark_line(point=True, color=AZUL, strokeWidth=2.5).encode(
+                y="venta_esperada:Q",
+                tooltip=[alt.Tooltip("fecha:T", title="Día", format="%A %d %b"),
+                         dinero("venta_esperada", "Lo más probable"),
+                         dinero("minimo_95", "Mínimo razonable"),
+                         dinero("maximo_95", "Máximo razonable")])
+            st.altair_chart(estilo(banda + linea, ALTO_FILA))
+            mape = next((r["MAPE_%"] for r in info_p.get("comparacion", [])
+                         if r["modelo"] == info_p.get("ganador")), None)
+            lectura(f"En dos semanas se esperan <b>{pesos(pron['venta_esperada'].sum())}</b>. "
+                    + (f"Probado contra 4 semanas que el modelo no vio, se equivocó en promedio "
+                       f"<b>{mape:.1f} %</b> por día." if mape is not None else ""))
+        else:
+            vacio("serie", "Pronóstico aún no calculado",
+                  "Corre python -m laboratorio.pronostico para generarlo.")
+    with col_m, st.container(border=True, key="tarjeta_mapa"):
+        titulo_tarjeta("barras", "Mapa de tus días de venta",
+                       "Cada punto es un día; las flechas dicen qué variable lo empuja")
+        biplot = RESULTADOS / "multivariado_pca_biplot.png"
+        if biplot.exists() and info_m:
+            st.image(str(biplot))
+            pca = info_m["pca"]["varianza_explicada_%"]
+            pillai = {r["efecto"]: r["valor"] for r in info_m["manova"]["pruebas"]
+                      if r["prueba"].startswith("Pillai")}
+            lectura(f"El <b>{pca[0]:.0f} %</b> de lo que distingue un día de otro es cuánto se "
+                    f"vende (tickets, piezas y ganancia suben juntas); el clima explica otro "
+                    f"<b>{pca[1]:.0f} %</b>. Fin de semana y quincena cambian a la vez tickets, "
+                    f"ganancia y fiado (Pillai {pillai.get('fin_semana', 0):.2f} y "
+                    f"{pillai.get('quincena', 0):.2f}), y juntos suman más que por separado.")
+        else:
+            vacio("barras", "Mapa aún no calculado",
+                  "Corre python -m laboratorio.multivariado para generarlo.")
+    pasos("analisis")
 
 # --- Pie de página --------------------------------------------------------------------------
 volver = ('<a class="arriba" href="#inicio">↑ Volver arriba</a>' if vista == "inicio" else
