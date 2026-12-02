@@ -94,6 +94,29 @@ def test_oro_compara_precio_y_costo_con_linaje():
     assert cadenas.iloc[0]["cadena_comercial"] == "Wal-mart"  # 20 y 30: 86 % de la mediana
 
 
+def test_empates_dan_lo_mismo_sin_importar_el_orden_de_entrada():
+    """Defecto 5 de E3: con dos ofertas al mismo precio, la 'más barata' y el conteo por
+    cadena dependían del orden de las filas. Revolverlas no debe cambiar nada."""
+    crudo = pd.DataFrame([
+        _fila("Leche Ultrapasteurizada", "Caja 1 Lt. Entera", "Lala", 25, "B", "Wal-mart"),
+        _fila("Leche Ultrapasteurizada", "Caja 1 Lt. Entera", "Lala", 25, "A", "Chedraui"),
+        _fila("Leche Ultrapasteurizada", "Caja 1 Lt. Entera", "Alpura", 30, "C", "Oxxo"),
+    ])
+    ventas = pd.DataFrame({
+        "fecha": pd.to_datetime(["2026-11-01"]), "producto": ["Leche entera 1 L"],
+        "categoria": ["lacteos"], "piezas": [10], "precio_unitario": [29.0],
+        "costo_unitario": [24.0]})
+    resultados = []
+    for semilla in range(6):
+        revuelto = crudo.sample(frac=1, random_state=semilla).reset_index(drop=True)
+        comparativo, cadenas = precios.oro(precios.plata(revuelto), ventas)
+        resultados.append((comparativo.iloc[0]["mejor_cadena"],
+                           cadenas.set_index("cadena_comercial")["mas_barata_en"].to_dict()))
+    assert all(r == resultados[0] for r in resultados)
+    assert resultados[0][0] == "Chedraui"  # empate en $25: gana por orden alfabético
+    assert resultados[0][1] == {"Chedraui": 1, "Oxxo": 0, "Wal-mart": 0}
+
+
 def test_sin_captura_no_truena():
     vacio = precios.plata(pd.DataFrame())
     assert list(vacio.columns) == precios.COLUMNAS_PLATA
