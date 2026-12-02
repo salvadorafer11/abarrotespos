@@ -15,3 +15,5 @@ data/plata/ventas.parquet
 data/bronce/pos_demo/en_vivo/
 # Fotos que sube el dueño desde el tablero: se quedan en su computadora
 data/imagenes/locales/
+# Ventas reales de una tienda: nunca se suben
+data/bronce/pos_cliente/

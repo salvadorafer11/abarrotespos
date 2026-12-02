@@ -1,0 +1,4 @@
+fecha,hora,producto,categoria,piezas,precio_unitario,costo_unitario,forma_pago,cliente_fiado
+02/12/2026,8,Leche entera 1 L,lacteos,2,29.00,24.50,contado,
+02/12/2026,9,Refresco cola 600 ml,bebidas,1,20.00,15.80,fiado,Doña Lupe
+02/12/2026,19,Huevo blanco kg,basicos,1,48.00,41.00,contado,

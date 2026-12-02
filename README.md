@@ -45,6 +45,9 @@ fuentes -> data/bronce (respuesta exacta + .meta.json con SHA-256)
 
 ## Cómo correrlo
 
+**Para dejarlo funcionando en cualquier computadora (equipo o tienda): [`INSTALAR.md`](INSTALAR.md)** · Windows: doble clic en `iniciar.bat`.
+
+
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements-dev.txt
