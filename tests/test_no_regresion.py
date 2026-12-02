@@ -13,7 +13,10 @@ def comparar_por_clave(actual, referencia, *, clave, tolerancia=0):
     """Exige igualdad de esquema, claves, nulos y valores, sin depender del orden."""
     assert actual.columns.is_unique, "Columnas duplicadas en la salida"
     assert referencia.columns.is_unique, "Columnas duplicadas en la referencia"
-    assert set(actual.columns) == set(referencia.columns), "Columnas distintas"
+    # Regresión = que cambie algo que ya existía. Una columna nueva (p. ej. el linaje del
+    # clima que pidió la auditoría) no rompe a quien ya consumía la tabla.
+    faltan = set(referencia.columns) - set(actual.columns)
+    assert not faltan, f"Columnas que desaparecieron: {sorted(faltan)}"
     for nombre, tabla in (("salida", actual), ("referencia", referencia)):
         assert not tabla[clave].isna().any().any(), f"Clave nula en {nombre}"
         assert not tabla.duplicated(clave).any(), f"Clave duplicada en {nombre}"
@@ -118,6 +121,12 @@ def referencia():
     )
 
 
+def test_comparador_acepta_columnas_nuevas(referencia):
+    """Agregar una columna (como el linaje del clima, H4) no es una regresión."""
+    comparar_por_clave(referencia.assign(clima_fuente="open_meteo"), referencia,
+                       clave=["mes", "producto"])
+
+
 def test_comparador_acepta_cambios_de_orden(referencia):
     actual = referencia.iloc[::-1, ::-1]
     comparar_por_clave(actual, referencia, clave=["mes", "producto"])
@@ -133,7 +142,7 @@ def test_comparador_acepta_cambios_de_orden(referencia):
         (lambda t: t.assign(producto=["Arroz", "Arroz"]), "Clave duplicada"),
         (lambda t: t.assign(producto=[None, "Leche"]), "Clave nula"),
         (lambda t: t.iloc[:1], "Máscara de nulos"),
-        (lambda t: t.drop(columns="venta"), "Columnas distintas"),
+        (lambda t: t.drop(columns="venta"), "desaparecieron"),
     ],
     ids=["valor", "tipo", "nulo", "clave", "duplicado", "clave-nula", "fila", "columna"],
 )

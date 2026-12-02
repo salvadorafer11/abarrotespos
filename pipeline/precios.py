@@ -83,6 +83,16 @@ COLUMNAS_PLATA = ["producto_tienda", "producto", "presentacion", "marca", "marca
                   "cadena_comercial", "giro", "nombre_comercial", "municipio", "latitud",
                   "longitud", "zona", "fuente", "archivo_bronce", "capturado_utc"]
 LINAJE = ["fuente", "archivo_bronce", "capturado_utc"]
+# Orden de "más barato primero" con desempate fijo: si dos ofertas cuestan lo mismo, gana la
+# cadena, tienda, marca y presentación que vayan antes alfabéticamente. Sin esto, el orden de
+# los empates dependía del algoritmo de ordenamiento y cambiaba entre máquinas (defecto 5 E3).
+ORDEN_PRECIO = ["precio_equivalente", "cadena_comercial", "nombre_comercial", "marca",
+                "presentacion"]
+
+
+def mas_barato_primero(df):
+    """Ofertas de la más barata a la más cara, con el mismo desempate en cualquier máquina."""
+    return df.sort_values(ORDEN_PRECIO, kind="mergesort")
 COLUMNAS_CADENA = ["cadena_comercial", "productos", "indice", "mas_barata_en", "tiendas",
                    *LINAJE]
 
@@ -124,7 +134,9 @@ def plata(crudo):
     df["precio"] = pd.to_numeric(df["precio"], errors="coerce")
     df["marca"] = df["marca"].fillna("S/M")
     df = df[df["precio"] > 0]
-    df = (df.sort_values("fecha_registro")
+    # mergesort es estable: si hay dos registros con la misma fecha, queda el que venga después
+    # en el archivo de PROFECO, siempre el mismo.
+    df = (df.sort_values("fecha_registro", kind="mergesort")
           .drop_duplicates(["nombre_comercial", "producto", "presentacion", "marca"], keep="last"))
     texto = df["presentacion"] + " | " + df["marca"]
     partes = []
@@ -167,7 +179,7 @@ def oro(precios, ventas):
                 "tu_precio": tienda["precio_unitario"], "tu_costo": tienda["costo_unitario"],
                 "piezas_mes": int(piezas_mes.get(propio, 0)),
                 "equivalente": EQUIVALENCIAS[propio][5] if propio in EQUIVALENCIAS else ""}
-        p = precios[precios["producto_tienda"] == propio].sort_values("precio_equivalente")
+        p = mas_barato_primero(precios[precios["producto_tienda"] == propio])
         if len(p):
             mejor = p.iloc[0]
             # El ahorro al surtir se mide con la marca comercial más barata (lo que vende la
@@ -200,7 +212,7 @@ def oro(precios, ventas):
            .groupby(["cadena_comercial", "producto_tienda"], as_index=False)
            .agg(relativo=("relativo", "median"), tiendas=("nombre_comercial", "nunique"),
                 **{c: (c, "first") for c in LINAJE}))
-    mas_barata = (precios.sort_values("precio_equivalente").drop_duplicates("producto_tienda")
+    mas_barata = (mas_barato_primero(precios).drop_duplicates("producto_tienda")
                   ["cadena_comercial"].value_counts())
     cadenas = (rel.groupby("cadena_comercial")
                .agg(productos=("producto_tienda", "nunique"), indice=("relativo", "mean"),

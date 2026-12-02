@@ -1,0 +1,7 @@
+modelo,MAE,RMSE,MAPE_%,ljung_box_p_lag14,residuos_ruido_blanco,parametros
+SARIMAX (SARIMA + quincena y eventos),462.9686915666639,552.053348368815,5.613630886876469,0.0007400288489180514,False,"{""orden"": [2, 1, 2], ""orden_estacional"": [1, 0, 1, 7], ""AIC"": 10578.8289, ""efecto_quincena_$"": 1706.1892}"
+"Regresión con calendario (ARIMAX 0,0,0)",494.1235644859456,587.7141170443298,6.062885057082096,0.35573371236195706,True,"{""efectos_$"": {""intercept"": 7901.3, ""quincena"": 1678.2, ""cabalgata"": 7739.4, ""fiestas"": 3634.6, ""navidad"": 2490.2, ""mar"": 50.5, ""mie"": 38.7, ""jue"": -83.8, ""vie"": -18.1, ""sab"": 2115.5, ""dom"": 2039.3}}"
+SARIMA,709.7315595170476,880.2389271956597,8.645315148717627,0.0014135876731268292,False,"{""orden"": [2, 1, 2], ""orden_estacional"": [1, 0, 1, 7], ""AIC"": 10893.73}"
+Holt-Winters,680.2205401738047,950.5689651758439,7.358769795879271,5.343173006371479e-09,False,"{""alpha"": 0.53, ""beta"": 0.0, ""gamma"": 0.0, ""phi"": 0.8595, ""estacionalidad"": ""multiplicativa""}"
+Holt (tendencia amortiguada),1439.4361416841089,1568.436443317051,17.388299487591375,7.89839271194157e-139,False,"{""alpha"": 0.1906, ""beta"": 0.0, ""phi"": 0.9629}"
+Suavizamiento simple,1439.590161130403,1568.5663167113803,17.390844204646037,8.891735104983849e-139,False,"{""alpha"": 0.1919}"

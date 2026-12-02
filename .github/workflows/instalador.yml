@@ -1,0 +1,110 @@
+# Arma el instalador de Windows (AbarrotesPOS-Instalador-<versión>.exe), lo instala en una
+# máquina Windows limpia y prueba que el sistema arranque. Se vuelve a armar solo con cada
+# cambio que entra a main, así el instalador siempre trae lo último del equipo.
+name: instalador-windows
+
+on:
+  push:
+    branches: [main, instalador]
+    paths-ignore: ["docs/**", "*.md", "data/**", "calidad/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    env:
+      PY_EMBED: "3.11.9"
+      VERSION: "1.0.${{ github.run_number }}"
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Python portatil (embeddable) con sus librerias
+        run: |
+          $dest = "construccion\AbarrotesPOS"
+          New-Item -ItemType Directory -Force "$dest\python" | Out-Null
+          Invoke-WebRequest "https://www.python.org/ftp/python/$env:PY_EMBED/python-$env:PY_EMBED-embed-amd64.zip" -OutFile py.zip
+          Expand-Archive py.zip "$dest\python"
+          # Habilita site-packages y que encuentre el codigo de la app en ..\app
+          Set-Content "$dest\python\python311._pth" "python311.zip`n.`n..\app`nLib\site-packages`nimport site"
+          python -m pip install --upgrade pip
+          python -m pip install --only-binary=:all: --target "$dest\python\Lib\site-packages" -r requirements.txt
+          # Quita pruebas internas de las librerias: no se usan y pesan
+          Get-ChildItem "$dest\python\Lib\site-packages" -Recurse -Directory -Filter tests |
+            Where-Object { $_.FullName -notmatch "streamlit" } | Remove-Item -Recurse -Force
+
+      - name: Codigo de la app y datos de la demo
+        run: |
+          $dest = "construccion\AbarrotesPOS\app"
+          robocopy . $dest /E /NFL /NDL /NJH /NJS `
+            /XD .git .github tests docs instalador construccion salida .venv __pycache__ .ruff_cache .pytest_cache `
+            /XF *.md *.bat *.sh py.zip
+          if ($LASTEXITCODE -ge 8) { exit 1 }
+          New-Item -ItemType Directory -Force "$dest\docs\cliente" | Out-Null
+          Copy-Item docs\cliente\plantilla_ventas.csv "$dest\docs\cliente\"
+          Copy-Item INSTALAR.md "construccion\AbarrotesPOS\LEEME.md"
+          Copy-Item docs\cliente\plantilla_ventas.csv "construccion\AbarrotesPOS\plantilla_ventas.csv"
+          exit 0
+
+      - name: Lanzador en C# (AbarrotesPOS.exe)
+        run: |
+          $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          & $csc /nologo /target:winexe /optimize+ /out:construccion\AbarrotesPOS\AbarrotesPOS.exe `
+            /win32icon:instalador\icono.ico /r:System.Windows.Forms.dll /r:System.Drawing.dll `
+            instalador\Lanzador.cs
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+
+      - name: Instalador (Inno Setup)
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress | Out-Null }
+          & $iscc /Qp "/DVersion=$env:VERSION" instalador\AbarrotesPOS.iss
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Get-ChildItem salida | Format-Table Name, @{n="MB";e={[math]::Round($_.Length/1MB,1)}}
+
+      - name: Prueba en limpio - instalar y arrancar como lo haria la tienda
+        run: |
+          $setup = (Get-ChildItem salida\*.exe).FullName
+          Start-Process $setup -ArgumentList "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART" -Wait
+          $app = "$env:LOCALAPPDATA\Programs\AbarrotesPOS"
+          if (-not (Test-Path "$app\AbarrotesPOS.exe")) { Write-Error "No se instalo"; exit 1 }
+          $t = Measure-Command { $p = Start-Process "$app\AbarrotesPOS.exe" -ArgumentList "--prueba" -Wait -PassThru }
+          Write-Host "Lanzador --prueba: codigo $($p.ExitCode) en $([math]::Round($t.TotalSeconds)) s"
+          if ($p.ExitCode -ne 0) { Get-Content "$app\registro.txt" -Tail 60; exit 1 }
+          Push-Location "$app\app"
+          & "$app\python\python.exe" -m demo.caja_del_dia
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          & "$app\python\python.exe" -m extractores.ventas_cliente ..\plantilla_ventas.csv
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          & "$app\python\python.exe" -m extractores.ventas_cliente --quitar
+          & "$app\python\python.exe" -m laboratorio.pronostico | Out-Null
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+          Pop-Location
+          $mb = [math]::Round(((Get-ChildItem $app -Recurse | Measure-Object Length -Sum).Sum)/1MB)
+          Write-Host "Instalado: $mb MB en disco"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AbarrotesPOS-Instalador-${{ env.VERSION }}
+          path: salida/*.exe
+          retention-days: 30
+
+      - name: Publicar en Releases (solo main)
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete instalador --yes --cleanup-tag 2>$null
+          gh release create instalador (Get-ChildItem salida\*.exe).FullName `
+            --title "Instalador de Windows $env:VERSION" --prerelease --target $env:GITHUB_SHA `
+            --notes "Instalador de AbarrotesPOS para Windows 10/11 de 64 bits. Se arma solo con cada cambio a main. Doble clic, Siguiente, Instalar. No pide administrador."

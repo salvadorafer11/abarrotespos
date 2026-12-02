@@ -1,0 +1,262 @@
+{
+  "n_dias": 684,
+  "variables": [
+    "tickets",
+    "piezas",
+    "venta",
+    "ganancia",
+    "venta_fiado",
+    "temp_max_c",
+    "lluvia_mm"
+  ],
+  "fuente": "pos_demo (sintética)",
+  "normalidad": {
+    "variables": [
+      "tickets",
+      "ganancia",
+      "venta_fiado",
+      "temp_max_c",
+      "lluvia_mm"
+    ],
+    "condicion_cov_7vars": 727554.1915841206,
+    "mardia": {
+      "asimetria_b1p": 20.72744124258217,
+      "chi2": 2362.9283016543673,
+      "gl": 35.0,
+      "p_asimetria": 0.0,
+      "curtosis_b2p": 64.12528580064021,
+      "esperada": 35.0,
+      "z": 45.52177950916848,
+      "p_curtosis": 0.0
+    },
+    "henze_zirkler": {
+      "HZ": 6.1821435445111685,
+      "p": 1.8779091920372893e-245
+    },
+    "sin_lluvia": {
+      "variables": [
+        "tickets",
+        "ganancia",
+        "venta_fiado",
+        "temp_max_c"
+      ],
+      "mardia": {
+        "asimetria_b1p": 3.3329668710605063,
+        "chi2": 379.9582233008977,
+        "gl": 20.0,
+        "p_asimetria": 2.9018116138298013e-68,
+        "curtosis_b2p": 32.57591912527192,
+        "esperada": 24.0,
+        "z": 16.186692381518743,
+        "p_curtosis": 6.260459890581659e-59
+      },
+      "henze_zirkler": {
+        "HZ": 2.497883100593561,
+        "p": 5.2501317756286136e-30
+      }
+    },
+    "pct_dias_fuera_chi2_975": 5.409356725146199
+  },
+  "pca": {
+    "varianza_explicada_%": [
+      61.08,
+      20.42,
+      9.72,
+      8.08,
+      0.51,
+      0.15,
+      0.05
+    ],
+    "acumulada_%": [
+      61.08,
+      81.49,
+      91.21,
+      99.29,
+      99.8,
+      99.95,
+      100.0
+    ],
+    "eigenvalores": [
+      4.282,
+      1.431,
+      0.681,
+      0.566,
+      0.036,
+      0.011,
+      0.003
+    ],
+    "componentes_kaiser": 2,
+    "variables_que_mas_pesan": {
+      "CP1": [
+        "ganancia",
+        "piezas",
+        "venta"
+      ],
+      "CP2": [
+        "lluvia_mm",
+        "temp_max_c",
+        "venta_fiado"
+      ],
+      "CP3": [
+        "venta_fiado",
+        "tickets",
+        "ganancia"
+      ]
+    },
+    "cargas": {
+      "CP1": {
+        "tickets": 0.474,
+        "piezas": 0.478,
+        "venta": 0.477,
+        "ganancia": 0.478,
+        "venta_fiado": 0.298,
+        "temp_max_c": -0.045,
+        "lluvia_mm": -0.008
+      },
+      "CP2": {
+        "tickets": -0.023,
+        "piezas": -0.016,
+        "venta": -0.018,
+        "ganancia": -0.021,
+        "venta_fiado": 0.039,
+        "temp_max_c": -0.703,
+        "lluvia_mm": 0.709
+      },
+      "CP3": {
+        "tickets": -0.155,
+        "piezas": -0.149,
+        "venta": -0.141,
+        "ganancia": -0.152,
+        "venta_fiado": 0.951,
+        "temp_max_c": -0.014,
+        "lluvia_mm": -0.083
+      }
+    }
+  },
+  "manova": {
+    "respuestas": [
+      "tickets",
+      "ganancia",
+      "venta_fiado"
+    ],
+    "factores": [
+      "fin_semana",
+      "quincena"
+    ],
+    "n_dias": 644,
+    "medias": [
+      {
+        "fin_semana": "entre semana",
+        "quincena": "normal",
+        "tickets": 179.8,
+        "ganancia": 1975.1,
+        "venta_fiado": 633.7
+      },
+      {
+        "fin_semana": "entre semana",
+        "quincena": "quincena",
+        "tickets": 213.0,
+        "ganancia": 2361.6,
+        "venta_fiado": 740.0
+      },
+      {
+        "fin_semana": "fin de semana",
+        "quincena": "normal",
+        "tickets": 222.3,
+        "ganancia": 2462.4,
+        "venta_fiado": 797.8
+      },
+      {
+        "fin_semana": "fin de semana",
+        "quincena": "quincena",
+        "tickets": 264.0,
+        "ganancia": 2940.5,
+        "venta_fiado": 990.9
+      }
+    ],
+    "pruebas": [
+      {
+        "efecto": "fin_semana",
+        "prueba": "Wilks' lambda",
+        "valor": 0.2593384429592792,
+        "F": 607.3685901196137,
+        "p": 1.8342077001020707e-186
+      },
+      {
+        "efecto": "fin_semana",
+        "prueba": "Pillai's trace",
+        "valor": 0.7406615570407208,
+        "F": 607.3685901196137,
+        "p": 1.8342077001020707e-186
+      },
+      {
+        "efecto": "quincena",
+        "prueba": "Wilks' lambda",
+        "valor": 0.521541020525621,
+        "F": 195.09927751992157,
+        "p": 9.131524432443274e-90
+      },
+      {
+        "efecto": "quincena",
+        "prueba": "Pillai's trace",
+        "valor": 0.478458979474379,
+        "F": 195.0992775199216,
+        "p": 9.131524432443274e-90
+      },
+      {
+        "efecto": "fin_semana:quincena",
+        "prueba": "Wilks' lambda",
+        "valor": 0.9809047548316775,
+        "F": 4.139975995759926,
+        "p": 0.006392671442720182
+      },
+      {
+        "efecto": "fin_semana:quincena",
+        "prueba": "Pillai's trace",
+        "valor": 0.019095245168322512,
+        "F": 4.139975995759927,
+        "p": 0.006392671442720166
+      }
+    ],
+    "box_m": {
+      "M": 33.73022567510452,
+      "chi2": 33.0340116633397,
+      "gl": 18.0,
+      "p": 0.01653292031001939
+    },
+    "anovas_por_separado_p": {
+      "tickets": {
+        "fin_semana": 4.0386117600738696e-198,
+        "quincena": 1.24124260642679e-117,
+        "fin_semana:quincena": 0.0017179606981071111
+      },
+      "ganancia": {
+        "fin_semana": 8.380300754017953e-206,
+        "quincena": 3.9542076451250814e-125,
+        "fin_semana:quincena": 0.002235133462632319
+      },
+      "venta_fiado": {
+        "fin_semana": 1.4591459198982682e-21,
+        "quincena": 8.021640111710954e-09,
+        "fin_semana:quincena": 0.07893126671007618
+      }
+    },
+    "correlacion_respuestas": {
+      "tickets": {
+        "tickets": 1.0,
+        "ganancia": 0.963,
+        "venta_fiado": 0.429
+      },
+      "ganancia": {
+        "tickets": 0.963,
+        "ganancia": 1.0,
+        "venta_fiado": 0.438
+      },
+      "venta_fiado": {
+        "tickets": 0.429,
+        "ganancia": 0.438,
+        "venta_fiado": 1.0
+      }
+    }
+  }
+}

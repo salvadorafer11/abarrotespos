@@ -26,13 +26,18 @@ Qué se publica y qué NO (y por qué) — esto es lo que sostiene el datasheet:
 from __future__ import annotations
 
 import json
+import shutil
 from datetime import UTC, datetime
+from pathlib import Path
 
 import pandas as pd
 
 from extractores import config
 
 DESTINO = config.RAIZ / "data" / "publicado"
+# El paquete declara datos sintéticos y licencia CC BY 4.0: solo se publica si TODAS las filas
+# vienen de la demo. Ventas reales de un cliente nunca se publican con esta declaración (H5).
+FUENTES_PERMITIDAS = {"pos_demo"}
 
 PUBLICABLES = {
     "ventas_diarias": "Una fila por día y evento: tickets, piezas, venta, ganancia, "
@@ -119,19 +124,41 @@ python -m pipeline.publicar_dataset  # capa oro -> data/publicado/
 """
 
 
-def main() -> None:
-    oro = config.DIR_ORO
-    DESTINO.mkdir(parents=True, exist_ok=True)
-    generado = datetime.now(UTC).strftime("%Y-%m-%d")
-    filas, detalle = {}, {}
+class PublicacionBloqueada(SystemExit):
+    """La publicación no se hace y el paquete anterior queda intacto."""
 
-    for nombre in PUBLICABLES:
-        origen = oro / f"{nombre}.csv"
-        if not origen.exists():
-            print(f"  ! falta {origen} — corre antes: python -m pipeline.ejecutar")
-            continue
-        df = pd.read_csv(origen)
-        df.to_csv(DESTINO / f"{nombre}.csv", index=False)
+
+def validar(oro: Path) -> dict[str, pd.DataFrame]:
+    """Exige las cinco tablas y que todas sean de la demo, antes de tocar nada (H5, H6)."""
+    faltan = [n for n in PUBLICABLES if not (oro / f"{n}.csv").exists()]
+    if faltan:
+        raise PublicacionBloqueada(
+            f"Publicación cancelada: faltan {', '.join(faltan)} en {oro}. "
+            "Corre antes: python -m pipeline.ejecutar. El paquete anterior no se tocó.")
+    tablas = {n: pd.read_csv(oro / f"{n}.csv") for n in PUBLICABLES}
+    for nombre, df in tablas.items():
+        fuentes = set(df["fuente"].dropna().astype(str)) if "fuente" in df else set()
+        ajenas = fuentes - FUENTES_PERMITIDAS
+        if ajenas:
+            raise PublicacionBloqueada(
+                f"Publicación bloqueada: {nombre} trae fuente {sorted(ajenas)}. El paquete "
+                "declara ventas sintéticas bajo CC BY 4.0; con ventas reales no se publica.")
+    return tablas
+
+
+def main(oro: Path | None = None, destino: Path | None = None) -> None:
+    oro = Path(oro or config.DIR_ORO)
+    destino = Path(destino or DESTINO)
+    tablas = validar(oro)
+    generado = datetime.now(UTC).strftime("%Y-%m-%d")
+    # Se arma en una carpeta temporal y solo al final reemplaza a la publicada: nunca queda
+    # un paquete a medias ni un CSV viejo que ya no esté en el manifiesto (H6).
+    temporal = destino.with_name(destino.name + ".tmp")
+    shutil.rmtree(temporal, ignore_errors=True)
+    temporal.mkdir(parents=True)
+    filas, detalle = {}, {}
+    for nombre, df in tablas.items():
+        df.to_csv(temporal / f"{nombre}.csv", index=False)
         filas[nombre] = len(df)
         detalle[nombre] = {"filas": len(df), "columnas": list(df.columns)}
         print(f"  publicado  {nombre}.csv  ({len(df):,} filas)")
@@ -139,13 +166,16 @@ def main() -> None:
     for nombre, motivo in EXCLUIDAS.items():
         print(f"  EXCLUIDO   {nombre}  — {motivo}")
 
-    (DESTINO / "LICENSE").write_text(LICENCIA, encoding="utf-8")
-    (DESTINO / "README.md").write_text(_readme(filas, generado), encoding="utf-8")
-    (DESTINO / "manifiesto.json").write_text(json.dumps(
+    (temporal / "LICENSE").write_text(LICENCIA, encoding="utf-8")
+    (temporal / "README.md").write_text(_readme(filas, generado), encoding="utf-8")
+    (temporal / "manifiesto.json").write_text(json.dumps(
         {"generado": generado, "licencia": "CC BY 4.0", "tablas": detalle,
-         "excluidas": EXCLUIDAS, "naturaleza": "ventas sinteticas (semilla 42)"},
+         "excluidas": EXCLUIDAS, "naturaleza": "ventas sinteticas (semilla 42)",
+         "fuentes": sorted(FUENTES_PERMITIDAS)},
         indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"\nDataset publicado en {DESTINO} ({sum(filas.values()):,} filas en total)")
+    shutil.rmtree(destino, ignore_errors=True)
+    temporal.rename(destino)
+    print(f"\nDataset publicado en {destino} ({sum(filas.values()):,} filas en total)")
 
 
 if __name__ == "__main__":

@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # la prueba de no regresion necesita el commit base 23db671
 
       - uses: actions/setup-python@v6
         with:
@@ -36,6 +38,17 @@ jobs:
 
       - name: Pipeline completo con puerta de calidad
         run: python -m pipeline.ejecutar
+
+      # Auditoria cruzada H2: las 4 comparaciones de no regresion ya no se omiten. Se genera
+      # la capa oro de la base (23db671, antes de optimizar) y la del commit actual, cada una
+      # en su propia copia, y se comparan tabla por tabla.
+      - name: No regresion contra la base 23db671
+        run: |
+          git worktree add "$RUNNER_TEMP/antes" 23db671
+          (cd "$RUNNER_TEMP/antes" && python -c "from pipeline.ejecutar import main; main(base='$RUNNER_TEMP/oro_antes')")
+          python -c "from pipeline.ejecutar import main; main(base='$RUNNER_TEMP/oro_despues')"
+          E3_ORO_ANTES="$RUNNER_TEMP/oro_antes/oro" E3_ORO_DESPUES="$RUNNER_TEMP/oro_despues/oro" \
+            python -m pytest -q -rs tests/test_no_regresion.py
 
   seguridad:
     runs-on: ubuntu-latest

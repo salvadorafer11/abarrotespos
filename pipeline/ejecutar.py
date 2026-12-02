@@ -171,8 +171,12 @@ def oro(ventas, clima):
                     venta_fiado=("importe_fiado", "sum")))
     diarias["dia_semana"] = diarias["fecha"].dt.day_name()
     if len(clima):
-        diarias = diarias.merge(clima[["fecha", "temp_max_c", "lluvia_mm"]], on="fecha",
-                                how="left")
+        # El clima trae su propio linaje (H4 de la auditoría cruzada): se conserva aparte del
+        # de las ventas para poder rastrear temperatura y lluvia hasta su archivo de Open-Meteo.
+        cols = ["fecha", "temp_max_c", "lluvia_mm"]
+        renombre = {c: f"clima_{c}" for c in linaje if c in clima.columns}
+        diarias = diarias.merge(clima[cols + list(renombre)].rename(columns=renombre),
+                                on="fecha", how="left")
     producto_mes = (v.assign(mes=v["fecha"].dt.to_period("M").astype(str))
                     .groupby(["mes", "producto", "categoria", *linaje], as_index=False,
                              observed=True)
