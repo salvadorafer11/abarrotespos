@@ -48,6 +48,9 @@ Las columnas de linaje (`fuente`, `archivo_bronce`, `capturado_utc`; texto, sin 
 | `dia_semana` | texto | no | `Monday` … `Sunday` (nombre en inglés de pandas) |
 | `temp_max_c` | decimal (°C) | sí | vacío si Open-Meteo no cubre ese día |
 | `lluvia_mm` | decimal (mm) | sí | igual que `temp_max_c` |
+| `clima_fuente` | texto | sí | `open_meteo`; vacío cuando no hay clima ese día. Linaje del clima, aparte del de ventas (auditoría cruzada, H4) |
+| `clima_archivo_bronce` | texto | sí | archivo de Open-Meteo en bronce del que salen `temp_max_c` y `lluvia_mm` |
+| `clima_capturado_utc` | texto ISO 8601 | sí | fecha de captura de ese archivo |
 
 ### 2. `ventas_producto_mes.csv` — una fila por producto y mes
 
