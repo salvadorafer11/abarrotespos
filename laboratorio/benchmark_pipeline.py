@@ -53,7 +53,29 @@ CSV = RESULTADOS / "benchmark.csv"
 COLUMNAS = [
     "version", "repeticion", "maquina", "segundos", "memoria_pico_mb",
     "filas_plata", "filas_cuarentena", "errores_validacion", "python", "momento_utc",
+    "commit", "pandas", "pyarrow",
 ]
+
+
+def _commit() -> str:
+    """Revisión de código que se está midiendo (H3: --version solo es una etiqueta)."""
+    import subprocess
+
+    try:
+        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True,
+                              text=True, check=True, cwd=Path(__file__).resolve().parents[1]
+                              ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return "desconocido"
+
+
+def _version(paquete: str) -> str:
+    from importlib.metadata import PackageNotFoundError, version
+
+    try:
+        return version(paquete)
+    except PackageNotFoundError:
+        return "no instalado"
 
 
 def _corrida_tiempo(main) -> tuple[float, dict]:
@@ -108,6 +130,7 @@ def correr(version: str, replicas: int, replicas_memoria: int,
             "errores_validacion": cuarentena,
             "python": platform.python_version(),
             "momento_utc": datetime.now(UTC).isoformat(timespec="seconds"),
+            "commit": _commit(), "pandas": _version("pandas"), "pyarrow": _version("pyarrow"),
         })
         mem_txt = f"{memoria:>6.1f} MB" if memoria == memoria else "    —   "
         print(f"  [{version}] réplica {i:>2}/{replicas}: "

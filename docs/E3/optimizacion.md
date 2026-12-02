@@ -138,10 +138,30 @@ capturará la cuarentena real sin cambiarle una línea.
 
 ---
 
-## Cómo reproducir todo
+## Cómo reproducir todo (con las dos versiones de verdad)
+
+`--version` solo pone la etiqueta en el CSV. El código que se mide es el que está en la carpeta
+donde corres el comando. Por eso cada versión se mide en **su propia copia** del repositorio
+(auditoría cruzada, hallazgo 3):
+
+| Versión | Commit | Qué tiene |
+|---|---|---|
+| antes | `23db671` | Pipeline base: plata en CSV, sin `category`, `venta_fiado` con lambda por grupo |
+| después | `bcd64a2` | Parquet + snappy, `category`, motor `pyarrow`, `venta_fiado` vectorizado |
 
 ```bash
-python -m laboratorio.benchmark_pipeline --version antes   --replicas 10   # versión base
-python -m laboratorio.benchmark_pipeline --version despues --replicas 10   # versión optimizada
+git worktree add ../abarrotes-antes   23db671
+git worktree add ../abarrotes-despues bcd64a2
+cp laboratorio/benchmark_pipeline.py ../abarrotes-antes/laboratorio/    # mismo instrumento
+cp laboratorio/benchmark_pipeline.py ../abarrotes-despues/laboratorio/
+(cd ../abarrotes-antes   && python -m laboratorio.benchmark_pipeline --version antes   --replicas 10)
+(cd ../abarrotes-despues && python -m laboratorio.benchmark_pipeline --version despues --replicas 10)
+# junta los dos benchmark.csv en laboratorio/resultados/ y luego:
 python -m laboratorio.analisis_optimizacion                                # prueba pareada + gráfica
 ```
+
+Cada renglón de `benchmark.csv` guarda ahora el **commit medido** y las versiones de Python,
+pandas y pyarrow, así se puede comprobar qué código y qué dependencias produjeron cada
+número. Las mediciones de la tabla de arriba se tomaron en la misma máquina, con Python 3.13, pandas 3.0 y
+pyarrow 26. La no regresión entre esos dos commits se comprueba en el CI (paso
+"No regresion contra la base 23db671").
