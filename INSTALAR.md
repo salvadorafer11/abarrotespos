@@ -2,6 +2,25 @@
 
 Guía para dejarlo funcionando **a la primera**, en la laptop del equipo o en la de una tienda.
 
+## Lo más fácil: el instalador de Windows (sin instalar nada más)
+
+1. Baja **`AbarrotesPOS-Instalador-<versión>.exe`** de GitHub → **Releases → instalador**. Siempre es la versión más nueva, porque se arma sola con cada cambio que entra a `main`.
+2. Doble clic → **Siguiente → Instalar**. No pide administrador y trae su propio Python adentro.
+3. Abre **AbarrotesPOS** desde el escritorio. Se abre una ventana con botones y, a los pocos segundos, el tablero:
+
+   | Botón | Qué hace |
+   |---|---|
+   | Abrir tablero | Abre el tablero como app (Edge en modo aplicación) |
+   | Cerrar la caja del día (demo) | La demo en vivo: tickets nuevos, 3 con error que se van a cuarentena |
+   | Cargar ventas de la tienda… | Elige el CSV con las ventas reales (plantilla en la carpeta del programa) |
+   | Volver a la demo | Quita las ventas reales |
+   | Actualizar análisis | Recalcula el pronóstico |
+   | Salir | Cierra el sistema por completo |
+
+**Requisitos:** Windows 10 u 11 de 64 bits, unos 650 MB libres en disco y unos 400 MB de memoria mientras está abierto. Funciona sin internet. Se desinstala desde *Configuración → Aplicaciones*.
+
+El resto de esta guía es para correrlo desde el código (equipo, Linux o macOS).
+
 ## 1. Lo que necesitas (una sola vez)
 
 | Programa | Versión | Dónde |
