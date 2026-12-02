@@ -117,3 +117,53 @@ Luego, al llegar:
 | Las objeciones | Sección de riesgos y trabajo futuro |
 | Lo que le faltó al sistema | Backlog priorizado por un usuario real |
 | El hecho de haber validado con un usuario | Lo que pidió el profe Mónico: que el proyecto tenga cliente |
+
+---
+
+## PARTE 4 — Kit del jueves: qué llevar, qué decir y cómo grabar
+
+### Qué llevar funcionando
+
+| Qué | Cómo dejarlo listo el miércoles en la noche |
+|---|---|
+| **Tablero real** en la laptop | `iniciar.bat` (ver `INSTALAR.md`). Que abra **sin internet**: pruébalo con el wifi apagado |
+| **Prototipo** en el celular | https://claude.ai/artifact/F5ByREZVUj8egRiEAQXavi (respaldo si la laptop falla) |
+| **Plantilla de ventas** | `docs/cliente/plantilla_ventas.csv` abierta en Excel, para llenarla con ella (aunque sean 10 ventas de su libreta) |
+| Demo de la caja del día | `.venv\Scripts\python -m demo.caja_del_dia`: enseña cómo el sistema atrapa errores de captura |
+
+**Si te da 10 ventas reales en la visita:** `.venv\Scripts\python -m extractores.ventas_cliente ventas.csv` y en un minuto ve **sus** ventas en el tablero. Es lo que más convence. Al terminar: `--quitar`, y **no hagas commit** mientras estén cargadas.
+
+### La venta en 2 minutos (en tus palabras)
+
+1. **Su problema:** *"Usted vende todos los días, pero ¿sabe cuánto le queda de ganancia a la semana y qué producto le deja más?"* Después, **callarse** y escuchar.
+2. **Qué hace:** *"Esto le dice cuánto va a vender las próximas dos semanas, qué días se le dispara la venta y si está más caro o más barato que el súper."*
+3. **Por qué creerle:** *"Lo probamos con cuatro semanas que no conocía y se equivocó 6 % por día. Si un dato viene mal capturado, no lo cuenta: lo aparta y le dice por qué."*
+4. **Cuánto cuesta:** *"La idea es $199 al mes, y el primer mes gratis para probarlo. ¿Le parecería justo? ¿Cuánto pagaría usted?"* Anota su número tal cual, aunque sea menor: **es el dato que vale para el modelo de negocio**.
+
+### Grabación (bono de cliente real, +5)
+
+**Siempre con permiso y sin datos personales:**
+
+1. Pídele permiso **antes** de grabar: *"¿Me deja grabar 30 segundos su opinión para la escuela? No sale su cara ni el nombre del negocio, solo su voz o sus manos con el sistema."*
+2. Graba **solo audio o manos y pantalla**: nada de cara, letrero, dirección ni placas.
+3. Hazle **preguntas abiertas** y deja que conteste lo que de verdad piense, aunque sea una crítica:
+   - *"¿Qué le pareció?"*
+   - *"¿Qué parte le serviría más en su negocio?"*
+   - *"¿Qué le falta para que lo usara?"*
+   - *"¿Lo usaría? ¿Cuánto pagaría al mes?"*
+4. Si no quiere grabar, una **carta firmada con su puño** sirve igual.
+
+**Carta.** Que la escriba **ella, en sus palabras**. Si te pide una guía, dale solo los puntos, no el texto:
+- Fecha y que vio una demostración de AbarrotesPOS.
+- Qué le pareció útil y qué no.
+- Si lo usaría o lo probaría, y a qué precio.
+- Firma (puede ser solo nombre de pila o sus iniciales).
+
+**Importante:** lo que diga, bueno o malo, va tal cual a la entrega. Una crítica real vale más que un elogio inventado, y el profe pidió validación real.
+
+### Después de la visita (jueves en la noche)
+
+- [ ] Pasar la grabación o la foto de la carta a `docs/cliente/evidencia/` (sin cara, nombre ni dirección)
+- [ ] Llenar la ficha de visita con lo que dijo: problema, módulo que más le sirvió, precio que pagaría
+- [ ] Actualizar `docs/E4/modelo-negocio.md` con el precio real que dijo (en lugar del supuesto)
+- [ ] Mandármelo para meterlo al reporte de inteligencia y a la ficha E4
