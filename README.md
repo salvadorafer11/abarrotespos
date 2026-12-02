@@ -31,6 +31,7 @@ Proyecto Integrador TRUSTED DATA LAB (TecNM campus Colima): Ingeniería de Datos
 | Ventas del POS | Tickets de la tienda | Propias (con permiso del dueño) | **Demo sintética** (`pos_demo`) hasta tener las reales (`pos_cliente`) |
 | Open-Meteo | Temperatura y lluvia diaria en la tienda | API sin llave, CC BY 4.0 | Extractor listo (`extractores/clima.py`) |
 | OpenStreetMap (Overpass) | Comercios de abarrotes en Colima y Villa de Álvarez | API sin llave, ODbL | Extractor listo (`extractores/tiendas_osm.py`) |
+| Open Food Facts | Fotos de los productos (por código de barras) | Base abierta; fotos CC BY-SA 3.0 | Extractor listo (`extractores/imagenes_productos.py`); también se pueden subir fotos propias desde el tablero |
 | INEGI DENUE | Tiendas con giro SCIAN 461110 y coordenadas | API con token gratuito | Pendiente (Julio) |
 | PROFECO "Quién es Quién en los Precios" | Precios de 21 productos del catálogo en supermercados, tiendas de conveniencia y mercados | Datos abiertos (Libre Uso MX) | Extractor listo (`extractores/precios_profeco.py`). PROFECO no registra Colima: se usa la zona metropolitana de Guadalajara |
 
@@ -51,6 +52,7 @@ python -m pipeline.ejecutar              # bronce -> plata -> oro
 python -m extractores.clima              # captura clima (red)
 python -m extractores.tiendas_osm        # captura comercios OSM (red)
 python -m extractores.precios_profeco    # captura precios PROFECO (red; necesita bsdtar, unrar o 7z)
+python -m extractores.imagenes_productos # fotos de Open Food Facts de los productos con código (red)
 python -m pytest -q && ruff check .
 streamlit run tablero/app.py
 python -m laboratorio.experimento_factorial correr --replicas 3   # experimento E2

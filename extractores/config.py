@@ -34,6 +34,15 @@ DIR_ORO = RAIZ / "data" / "oro"
 DIR_CUARENTENA = RAIZ / "data" / "cuarentena"
 DIR_CALIDAD = RAIZ / "calidad"
 BITACORA = RAIZ / "calidad" / "bitacora-captura.csv"
+# Fotos de productos: off/ las trae el extractor de Open Food Facts; locales/ son las que sube
+# el dueño desde el tablero (no se versionan, se quedan en su computadora).
+DIR_IMAGENES = RAIZ / "data" / "imagenes"
+
+# --- Open Food Facts (fotos de productos; base de datos abierta) --------------------
+OFF_BUSQUEDA = "https://search.openfoodfacts.org/search"
+OFF_PRODUCTO = "https://world.openfoodfacts.org/product/{codigo}"
+OFF_LICENCIA_IMAGENES = "CC BY-SA 3.0"
+OFF_ATRIBUCION = "Foto: colaboradores de Open Food Facts (CC BY-SA 3.0)"
 
 # --- Zona y cliente piloto -------------------------------------------------------
 # Tienda piloto: Abarrotes "El Amiguito" (col. General Manuel Alvarez, Villa de Alvarez).

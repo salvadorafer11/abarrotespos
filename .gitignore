@@ -11,3 +11,5 @@ respaldos/
 data/plata/ventas.csv
 laboratorio/resultados/_tmp/
 data/plata/ventas.parquet
+# Fotos que sube el dueño desde el tablero: se quedan en su computadora
+data/imagenes/locales/
