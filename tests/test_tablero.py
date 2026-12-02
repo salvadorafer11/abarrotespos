@@ -11,7 +11,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 APP = str(Path(__file__).resolve().parents[1] / "tablero" / "app.py")
-VISTAS = ["inicio", "informe", "venta", "productos", "precios", "competencia", "clima"]
+VISTAS = ["inicio", "informe", "venta", "productos", "precios", "competencia", "clima", "analisis"]
 
 
 def abrir(vista, **extra):
