@@ -11,3 +11,4 @@ respaldos/
 data/plata/ventas.csv
 laboratorio/resultados/_tmp/
 data/plata/ventas.parquet
+data/bronce/pos_demo/en_vivo/
