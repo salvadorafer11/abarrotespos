@@ -41,11 +41,15 @@ jobs:
           TDL_CONTACTO: ${{ vars.TDL_CONTACTO }}
       - name: Pipeline bronce -> oro
         run: python -m pipeline.ejecutar
+      # El dataset publicado (CC BY 4.0) sale de la capa oro: se regenera para que nunca
+      # quede atrasado respecto a ella.
+      - name: Dataset publicado (data/publicado)
+        run: python -m pipeline.publicar_dataset
       - name: Guardar en el repositorio
         run: |
           git config user.name "captura-automatica"
           git config user.email "actions@users.noreply.github.com"
           git add data/bronce data/oro data/plata/clima_diario.csv data/plata/tiendas_zona.csv \
-            data/plata/precios_mercado.csv calidad/
+            data/plata/precios_mercado.csv data/publicado calidad/
           git diff --cached --quiet || git commit -m "captura: $(date -u +%F) (${{ job.status }})"
           git push

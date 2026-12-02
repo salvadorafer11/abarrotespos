@@ -11,4 +11,7 @@ respaldos/
 data/plata/ventas.csv
 laboratorio/resultados/_tmp/
 data/plata/ventas.parquet
+# Captura de la demo en vivo del Demo Day (python -m demo.caja_del_dia)
 data/bronce/pos_demo/en_vivo/
+# Fotos que sube el dueño desde el tablero: se quedan en su computadora
+data/imagenes/locales/

@@ -36,7 +36,20 @@ la rama `respaldo-e3` la capa oro ampliada a 7 tablas, las 4 optimizaciones medi
 publicado bajo CC BY 4.0 y su datasheet. Julio lo revisó, confirmó que se une sin conflictos con
 `main` (que ya trae su integración de PROFECO, el tablero y el informe del mes del PR #3), que el
 pipeline corre y que pasan las pruebas, y el equipo decidió usarlo.
-_(Párrafo de Julio: pendiente de pegar.)_
+Para E3 aporté la fuente nueva de precios de mercado. `extractores/precios_profeco.py` lee el
+portal de datos abiertos de PROFECO ("Quién es Quién en los Precios"), descarga el archivo del
+año (75 MB) y guarda en bronce los precios de la zona con el SHA-256 del archivo oficial. PROFECO
+no registra precios en Colima en ninguna de las 20 quincenas de 2026, así que se usa la zona
+metropolitana de Guadalajara: 44,844 precios de octubre de 2026. No se usaron los sitios de las
+cadenas, porque Soriana prohíbe la extracción en sus términos de uso y La Comer, Walmart y
+Chedraui la bloquean en robots.txt. `pipeline/precios.py` empareja 21 de los 25 productos de la
+tienda con 949 ofertas, lleva cada precio a la misma cantidad, descarta tamaños distintos y
+precios atípicos, señala las marcas propias y escribe en oro el comparativo por producto y el
+índice por cadena, con linaje. En el tablero agregué la sección Precios con un buscador que
+tolera errores de dedo, el informe del mes y una prueba que abre cada vista. Escribí el contrato
+de la capa oro (`docs/E3/contrato-oro.md`): 9 tablas con columnas, llaves y reglas, y los
+cuadres entre tablas comprobados al centavo (venta $6,114,600.00, ganancia $1,522,863.30). Al
+integrar, corregí el desempate inestable en precios (defecto 5).
 
 **Calidad (José Rey).** Se agregaron `tests/test_oro.py` (cada tabla oro existe, trae sus
 columnas, linaje y totales que cuadran contra plata) y `tests/test_no_regresion.py` (compara por
@@ -90,7 +103,7 @@ _(Cada quien anota los suyos en `calidad/defectos-<nombre>.csv`.)_
 | Integrante | Herramienta | Para qué |
 |---|---|---|
 | Ángel | Claude | Estructurar el instrumento de medición y el análisis estadístico (benchmark, prueba pareada, IC, gráfica) y redactar los documentos. Todos los números salen de correr los scripts; el autor reproduce y explica cada paso. |
-| Julio | _(completar)_ | |
+| Julio | Claude (Claude Code) | Extractor y comparación de precios de PROFECO, rediseño del tablero (informe del mes, sección Precios, dibujos de productos y buscador), pruebas (precios, buscador y AppTest del tablero), contrato de la capa oro, corrección del desempate en precios, unión de ramas y borradores de documentos. Revisé, corrí y puedo explicar cada parte. |
 | José Rey | Codex | Escribir y verificar las pruebas de la capa oro y de no-regresión, y redactar las métricas E3 y la evaluación ISO 25012. _(José Rey confirma o ajusta.)_ |
 
 Regla del equipo: lo que no se pueda explicar en la defensa, no cuenta.

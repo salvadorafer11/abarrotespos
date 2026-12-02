@@ -13,6 +13,7 @@ las tarjetas de una misma fila midan lo mismo.
 """
 
 import sys
+from base64 import b64encode
 from datetime import datetime
 from pathlib import Path
 from urllib.parse import quote
@@ -27,7 +28,8 @@ RAIZ = Path(__file__).resolve().parents[1]
 ORO = RAIZ / "data" / "oro"
 PLATA = RAIZ / "data" / "plata"
 sys.path.insert(0, str(RAIZ))
-from extractores.config import RADIO_COMPETENCIA_M, TIENDA_PILOTO  # noqa: E402
+from extractores import imagenes_productos as fotos  # noqa: E402
+from extractores.config import OFF_ATRIBUCION, RADIO_COMPETENCIA_M, TIENDA_PILOTO  # noqa: E402
 from tablero.buscador import buscar, documento, hubo_correccion  # noqa: E402
 from tablero.productos import ficha, imagen, nombre  # noqa: E402
 
@@ -66,6 +68,8 @@ DIAS = {"Monday": "Lun", "Tuesday": "Mar", "Wednesday": "Mié", "Thursday": "Jue
         "Friday": "Vie", "Saturday": "Sáb", "Sunday": "Dom"}
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
          "septiembre", "octubre", "noviembre", "diciembre"]
+CATEGORIAS = {"basicos": "Básicos", "bebidas": "Bebidas", "botanas": "Botanas",
+              "lacteos": "Lácteos", "limpieza": "Limpieza", "panaderia": "Panadería"}
 EVENTOS = {"normal": "Día normal", "cabalgata": "Cabalgata",
            "fiestas_charrotaurinas": "Fiestas charrotaurinas", "navidad": "Navidad"}
 # Vistas del tablero: el inicio (resumen) y una vista por tema, a la que se entra con su botón
@@ -81,6 +85,8 @@ VISTAS = {
                   "Productos con más ganancia, días que más venden y efecto de los eventos."),
     "precios": ("Precios", "precios", "Precios del mercado",
                 "Tus precios contra los de PROFECO y dónde conviene surtir."),
+    "catalogo": ("Catálogo", "foto", "Catálogo de productos",
+                 "La foto de cada producto: tráela de internet o sube la tuya."),
     "competencia": ("Competencia", "mapa", "Competencia en la zona",
                     "Tiendas alrededor de la tienda piloto y la más cercana."),
     "clima": ("Clima y crédito", "clima", "Clima y crédito",
@@ -129,6 +135,10 @@ ICONOS = {
     "precios": "M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 "
                "9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369"
                "-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3ZM6 6h.008v.008H6V6Z",
+    "foto": "m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409"
+            "a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 "
+            "0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h"
+            "-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z",
     "buscar": "m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 "
               "10.607Z",
     "sube": "m4.5 19.5 15-15m0 0H8.25m11.25 0v11.25",
@@ -192,6 +202,10 @@ ESTILOS = """
 /* La barra de Streamlit se oculta: la app tiene su propia barra superior */
 [data-testid="stHeader"] { display: none; }
 [data-testid="stMain"] { scroll-behavior: smooth; }
+/* El contenedor principal es enfocable (para desplazarse con el teclado) y el navegador le
+   dibujaba un marco gris alrededor de toda la página. Los botones y enlaces conservan su
+   contorno azul de foco. */
+[data-testid="stMain"]:focus, [data-testid="stMain"]:focus-visible { outline: none; }
 .block-container { max-width: 1560px; padding: 1.5rem 2rem 2.5rem; }
 
 /* Barra superior: logo cuadrado, nombre y, a la derecha, el estado de los datos y la tienda */
@@ -370,7 +384,7 @@ div[class*="st-key-tarjeta"]:hover { box-shadow: var(--sombra-alta); }
 .ver svg { width: 1rem; height: 1rem; }
 
 /* Accesos rápidos del inicio: una tarjeta por vista, con un dato clave y "Entrar" */
-.accesos { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.25rem; }
+.accesos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .acceso { display: flex; flex-direction: column; gap: .35rem; padding: 1.3rem 1.3rem 1.15rem;
   color: var(--texto) !important; text-decoration: none !important;
   transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
@@ -512,6 +526,29 @@ div[class*="st-key-tarjeta"]:hover { box-shadow: var(--sombra-alta); }
 .otro .ficha svg { width: 1.05rem; height: 1.05rem; }
 .sin-resultados { margin: .9rem 0 .2rem; font-size: .9rem; color: var(--texto-suave); }
 .filtrada { margin: .2rem 0 .5rem; font-size: .84rem; font-weight: 600; color: var(--azul); }
+
+/* Catálogo: galería de fotos de los productos */
+.galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  gap: 1rem; margin: .6rem 0 .8rem; }
+.producto-foto { display: flex; flex-direction: column; gap: .3rem; min-width: 0;
+  padding: .75rem .75rem .85rem; border: 1px solid var(--borde); border-radius: 1rem;
+  background: var(--hoja); transition: box-shadow .2s ease, border-color .2s ease; }
+.producto-foto:hover { box-shadow: var(--sombra-alta); border-color: var(--azul-borde); }
+.marco-foto { aspect-ratio: 1; border-radius: .8rem; background: #F6F9FF; display: grid;
+  place-items: center; overflow: hidden; margin-bottom: .35rem; }
+.marco-foto img { width: 100%; height: 100%; object-fit: contain; padding: .5rem;
+  background: #FFFFFF; }
+.producto-foto b { font-size: .9rem; font-weight: 700; color: var(--tinta); line-height: 1.3; }
+.producto-foto .cat { font-size: .76rem; color: var(--texto-tenue); }
+.producto-foto small { font-size: .72rem; color: var(--texto-tenue);
+  font-variant-numeric: tabular-nums; }
+.origen { align-self: flex-start; margin-top: auto; font-size: .7rem; font-weight: 700;
+  padding: .18rem .55rem; border-radius: 9999px; text-decoration: none !important; }
+.o-propia { color: var(--azul) !important; background: var(--azul-claro); }
+.o-off { color: var(--verde) !important; background: #DCFCE7; }
+.o-off:hover { text-decoration: underline !important; }
+.o-dibujo { color: var(--texto-suave); background: #EEF2F8; }
+.nota-fotos { margin: .7rem 0 0; font-size: .8rem; color: var(--texto-tenue); }
 
 /* Anterior y siguiente al final de cada vista */
 .pasos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem;
@@ -667,8 +704,7 @@ div.pie i { display: inline-block; width: .28rem; height: .28rem; margin: 0 .6re
 @media (max-width: 1600px) {
   div.tarjeta-nota { white-space: normal; min-height: 2.9em; } }
 @media (max-width: 1300px) { .usuario b { display: none; }
-  div.tarjeta-titulo .texto { white-space: normal; }
-  .accesos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  div.tarjeta-titulo .texto { white-space: normal; } }
 /* Con 7 pestañas la barra no cabe: fuera el estado (el aviso del resumen ya lo dice) y
    pestañas más compactas */
 @media (max-width: 1600px) { .app-barra .estado { display: none; } }
@@ -946,6 +982,8 @@ tiendas = leer(PLATA / "tiendas_zona.csv")
 competencia = leer(ORO / "competencia_tienda_piloto.csv")
 fiados = leer(ORO / "fiados_por_cliente.csv")
 comparativo = leer(ORO / "comparativo_precios.csv")
+categorias = producto.drop_duplicates("producto").set_index("producto")["categoria"]
+catalogo = sorted(categorias.index, key=nombre)
 cadenas = leer(ORO / "precios_por_cadena.csv")
 
 ultimo_mes = diarias["fecha"].max().to_period("M")
@@ -1075,11 +1113,13 @@ if vista == "inicio":
     bloque("accesos", "Accesos rápidos",
            '<span class="pastilla">Toca una tarjeta para entrar</span>')
     lider = nombre(top5.iloc[0]["producto"]) if len(top5) else "—"
+    con_foto = sum(1 for p in catalogo if fotos.foto_de(p))
     caros = (int((comparativo["diferencia_pct"] > 5).sum())
              if "diferencia_pct" in comparativo else 0)
     datos_acceso = {"venta": f"Mejor día del mes: {pesos(mes['venta'].max() if len(mes) else 0)}",
                     "productos": f"Líder: {lider}",
                     "precios": f"Más caro en {caros} productos",
+                    "catalogo": f"{con_foto} de {len(catalogo)} con foto",
                     "competencia": f"{len(tiendas)} tiendas en la zona",
                     "clima": f"{len(fiados)} clientes con fiado"}
     html('<div class="accesos">' + "".join(
@@ -1610,6 +1650,123 @@ elif vista == "precios":
                           else ""))
     pasos("precios")
 
+# --- Vista: catálogo con la foto de cada producto ------------------------------------------
+# Foto propia (la sube el dueño) > foto de Open Food Facts (extractores/imagenes_productos.py)
+# > dibujo del producto. Las fotos se incrustan en la página como data URI.
+elif vista == "catalogo":
+    cabecera_vista("catalogo")
+
+    @st.cache_data(show_spinner=False)
+    def foto_incrustada(ruta, _modificado):
+        """data URI de una foto (se vuelve a leer si el archivo cambia)."""
+        return "data:image/jpeg;base64," + b64encode(Path(ruta).read_bytes()).decode()
+
+    codigos = fotos.leer_codigos()
+    por_producto = {p: fotos.foto_de(p) for p in catalogo}
+    origenes = [f["origen"] if f else "dibujo" for f in por_producto.values()]
+    minis = [("Con foto propia", origenes.count("propia")),
+             ("Con foto de Open Food Facts", origenes.count("openfoodfacts")),
+             ("Solo con dibujo", origenes.count("dibujo"))]
+    html('<div class="minis minis-precios">' + "".join(
+        f'<div class="mini"><span>{etiqueta}</span><b>{valor} de {len(catalogo)}</b></div>'
+        for etiqueta, valor in minis) + "</div>")
+    if st.session_state.get("aviso_fotos"):
+        html(f'<div class="aviso"><span class="insignia">Fotos</span>'
+             f'<span>{st.session_state.pop("aviso_fotos")}</span></div>')
+
+    col_subir, col_traer = st.columns(2, gap="medium")
+    with col_subir, st.container(border=True, key="tarjeta_subir"):
+        titulo_tarjeta("foto", "Sube tu propia foto",
+                       "JPG, PNG o WEBP de hasta 8 MB. Se le quita la ubicación del celular y "
+                       "se reduce a 800 px. Tiene prioridad sobre la de internet.")
+        elegido = st.selectbox("Producto", catalogo, format_func=nombre, key="foto_producto")
+        archivo = st.file_uploader("Foto del producto", type=["jpg", "jpeg", "png", "webp"],
+                                   key=f"subir_{fotos.clave_archivo(elegido)}")
+        propia = (por_producto[elegido] or {}).get("origen") == "propia"
+        b_guardar, b_quitar = st.columns(2)
+        if b_guardar.button("Guardar foto", type="primary", disabled=archivo is None,
+                            use_container_width=True):
+            try:
+                fotos.guardar_foto_propia(elegido, archivo.getvalue())
+                st.session_state["aviso_fotos"] = f"Se guardó tu foto de {nombre(elegido)}."
+                st.rerun()
+            except ValueError as e:
+                st.error(str(e))
+        if b_quitar.button("Quitar mi foto", disabled=not propia, use_container_width=True):
+            fotos.quitar_foto_propia(elegido)
+            st.session_state["aviso_fotos"] = f"Se quitó tu foto de {nombre(elegido)}."
+            st.rerun()
+
+    with col_traer, st.container(border=True, key="tarjeta_traer"):
+        titulo_tarjeta("descarga", "Trae la foto de internet",
+                       "De Open Food Facts, base abierta de productos (fotos CC BY-SA 3.0). "
+                       "Guarda el código de barras (tecléalo o léelo con el lector).")
+        con_codigo = st.selectbox("Producto ", catalogo, format_func=nombre,
+                                  key="codigo_producto")
+        codigo = st.text_input("Código de barras", value=codigos.get(con_codigo, ""),
+                               key=f"codigo_{fotos.clave_archivo(con_codigo)}",
+                               placeholder="Ej.: 7501020564402")
+        # Solo se buscan los productos con código que todavía no tienen ninguna foto.
+        faltan = [p for p in codigos if p in por_producto and not por_producto[p]]
+        b_codigo, b_traer = st.columns(2)
+        if b_codigo.button("Guardar código", use_container_width=True):
+            try:
+                fotos.guardar_codigo(con_codigo, codigo)
+                st.session_state["aviso_fotos"] = (
+                    f"Código de {nombre(con_codigo)} guardado." if codigo.strip() else
+                    f"Se borró el código de {nombre(con_codigo)}.")
+                st.rerun()
+            except ValueError as e:
+                st.error(str(e))
+        if b_traer.button(f"Traer fotos ({len(faltan)})", type="primary",
+                          disabled=not faltan, use_container_width=True):
+            barra = st.progress(0.0, text="Conectando con Open Food Facts…")
+            resultados = fotos.capturar(
+                {p: codigos[p] for p in faltan},
+                avance=lambda i, total, p: barra.progress(
+                    (i - 1) / total, text=f"Buscando {nombre(p)} ({i} de {total})…"))
+            ok = [p for p, (estado, _) in resultados.items() if estado == "ok"]
+            otros = [f"{nombre(p)}: {detalle}" for p, (estado, detalle) in resultados.items()
+                     if estado != "ok"]
+            st.session_state["aviso_fotos"] = (
+                f"Se trajeron {len(ok)} de {len(resultados)} fotos."
+                + (" No se pudo: " + "; ".join(otros) + "." if otros else ""))
+            st.rerun()
+        tienen = "tiene" if len(codigos) == 1 else "tienen"
+        html(f'<p class="nota-fotos">{len(codigos)} de {len(catalogo)} productos {tienen} código '
+             "de barras. Solo se buscan los que no tienen foto.</p>")
+
+    with st.container(border=True, key="tarjeta_catalogo"):
+        titulo_tarjeta("productos", "Tus productos",
+                       f"{punto(AZUL)}Foto propia {punto(VERDE)}Open Food Facts "
+                       f"{punto(GRIS)}Dibujo (sin foto todavía)")
+        tarjetas_foto = []
+        for p in catalogo:
+            f = por_producto[p]
+            if f:
+                img = (f'<img src="{foto_incrustada(str(f["ruta"]), f["ruta"].stat().st_mtime)}"'
+                       f' alt="{nombre(p)}" loading="lazy">')
+            else:
+                img = ficha(p, tam="grande")
+            if not f:
+                origen = '<span class="origen o-dibujo">Dibujo</span>'
+            elif f["origen"] == "propia":
+                origen = '<span class="origen o-propia">Foto propia</span>'
+            else:
+                url = f["meta"].get("url_producto", "https://world.openfoodfacts.org")
+                origen = (f'<a class="origen o-off" href="{url}" target="_blank" '
+                          f'title="{OFF_ATRIBUCION}">Open Food Facts · CC BY-SA</a>')
+            cod = f'<small>Código {codigos[p]}</small>' if p in codigos else ""
+            cat = CATEGORIAS.get(categorias[p], categorias[p])
+            tarjetas_foto.append(
+                f'<div class="producto-foto"><div class="marco-foto">{img}</div>'
+                f'<b>{nombre(p)}</b><span class="cat">{cat}</span>{cod}{origen}</div>')
+        html(f'<div class="galeria">{"".join(tarjetas_foto)}</div>')
+        st.caption("Fotos de Open Food Facts: colaboradores de Open Food Facts, CC BY-SA 3.0; "
+                   "cada una enlaza a la página de su producto. Tus fotos se quedan en tu "
+                   "computadora (data/imagenes/locales/) y no se suben al repositorio.")
+    pasos("catalogo")
+
 # --- Vista: competencia en la zona --------------------------------------------------
 elif vista == "competencia":
     cabecera_vista("competencia")
@@ -1762,6 +1919,7 @@ volver = ('<a class="arriba" href="#inicio">↑ Volver arriba</a>' if vista == "
           f'<a class="arriba" {ir("inicio")}>← Volver al resumen</a>')
 html(f'<div class="pie">{logo("TABLERO DEL DUEÑO")}'
      "<div>Fuentes: punto de venta (demostración)<i></i>Open-Meteo<i></i>"
-     "© colaboradores de OpenStreetMap<i></i>PROFECO (Quién es Quién en los Precios)</div>"
+     "© colaboradores de OpenStreetMap<i></i>PROFECO (Quién es Quién en los Precios)"
+     "<i></i>Open Food Facts</div>"
      "<div>Linaje: cada cifra sale de data/oro y trae fuente, archivo de bronce y fecha de "
      f'captura.</div>{volver}</div>')
