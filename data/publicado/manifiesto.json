@@ -1,5 +1,5 @@
 {
-  "generado": "2026-11-30",
+  "generado": "2026-12-02",
   "licencia": "CC BY 4.0",
   "tablas": {
     "ventas_diarias": {
@@ -17,7 +17,10 @@
         "venta_fiado",
         "dia_semana",
         "temp_max_c",
-        "lluvia_mm"
+        "lluvia_mm",
+        "clima_fuente",
+        "clima_archivo_bronce",
+        "clima_capturado_utc"
       ]
     },
     "ventas_producto_mes": {
@@ -79,5 +82,8 @@
     "fiados_por_cliente": "información de deuda por cliente; minimización de datos",
     "competencia_tienda_piloto": "derivada de OpenStreetMap (ODbL), incompatible con CC BY 4.0"
   },
-  "naturaleza": "ventas sinteticas (semilla 42)"
+  "naturaleza": "ventas sinteticas (semilla 42)",
+  "fuentes": [
+    "pos_demo"
+  ]
 }
