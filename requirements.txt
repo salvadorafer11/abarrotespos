@@ -9,3 +9,5 @@ statsmodels>=0.14
 matplotlib>=3.8
 geopandas>=1.0  # union espacial (J2): sjoin/buffer en EPSG:6372
 pillow>=10  # fotos de productos: validar las descargadas y limpiar las que sube el dueño
+scikit-learn>=1.4  # componentes principales del mapa multivariado
+streamlit>=1.37  # tablero para el dueño de la tienda
