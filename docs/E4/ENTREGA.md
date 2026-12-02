@@ -12,8 +12,8 @@ AbarrotesPOS le dice a una tienda de barrio cuánto va a vender las próximas do
 |---|---|---|
 | Pitch (20) | [`pitch-demo-day.md`](pitch-demo-day.md): guion de 7 min por las tres preguntas del cliente | Listo para el 2-dic |
 | Demo en vivo (20) | `python -m demo.caja_del_dia`: llegan 203 tickets → bronce con SHA-256 → puerta de calidad (3 a cuarentena con motivo) → oro → tablero. Plan B: video del flujo | Listo; falta grabar el video plan B |
-| Reporte de inteligencia (20) | `docs/E4/reporte-inteligencia.md` (2 páginas para el cliente: 3 hallazgos, evidencia, incertidumbre, recomendaciones). Base: [`docs/analisis/README.md`](../analisis/README.md#los-tres-hallazgos-en-una-línea-cada-uno) | Pendiente (4-dic) |
-| Reporte técnico y relatoría final (20) | `docs/reporte-final.pdf` (lo pide Classroom) y `docs/relatoria-final.md` (E0 a E4 más la reflexión de cada integrante) | Pendiente (4-dic) |
+| Reporte de inteligencia (20) | [`reporte-inteligencia.md`](reporte-inteligencia.md): 3 hallazgos para el dueño (quincena × fin de semana, pronóstico, precios contra PROFECO), con evidencia, incertidumbre y recomendaciones | Listo (se actualiza con la visita) |
+| Reporte técnico y relatoría final (20) | `docs/reporte-final.pdf` (lo pide Classroom; lo arma Julio) y [`../relatoria-final.md`](../relatoria-final.md) (cronología, decisiones y defectos listos; falta la reflexión de cada integrante y sus horas) | En curso (4-dic) |
 | Preguntas cruzadas (10) | Banco de preguntas por materia en [`pitch-demo-day.md`](pitch-demo-day.md#preguntas-cruzadas-cada-quien-debe-poder-contestar-estas) | Repasar antes del pitch |
 | Modelo de negocio (10) | [`modelo-negocio.md`](modelo-negocio.md): cliente, precio, costo de operar y margen | Listo (supuestos a validar el 3-dic) |
 | Bono cliente real (+5) | Carta o video del dueño de la tienda piloto | Visita el 3-dic |
