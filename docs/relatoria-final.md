@@ -16,15 +16,18 @@ Un observatorio de datos que un cliente real pudiera usar y pagar. Primero fue *
 
 | Fecha | Etapa | Qué se hizo | Responsable | Horas |
 |---|---|---|---|---|
-| hasta 13-nov | E0–E1 | ObraPrecio: extractores, capa bronce, pronóstico y CI (repositorio anterior) | Equipo | _llenar_ |
-| 18 y 20-nov | — | Asesorías con el profe Mónico: pymes con ventas pero sin analítica; el producto debe venderse | Ángel | _llenar_ |
-| 22-nov | — | Cambio de tema a AbarrotesPOS ([`E2/pivote-abarrotespos.md`](E2/pivote-abarrotespos.md)) | Equipo | _llenar_ |
+| hasta 13-nov | E0–E1 | ObraPrecio: extractores, capa bronce, pronóstico y CI (repositorio anterior) | Equipo | Ángel ≈6 h · Julio _llenar_ · José Rey _llenar_ |
+| 18 y 20-nov | — | Asesorías con el profe Mónico: pymes con ventas pero sin analítica; el producto debe venderse | Ángel | ≈2 h (grabaciones de 46 y 40 min, más transcribirlas y revisarlas) |
+| 22-nov | — | Cambio de tema a AbarrotesPOS ([`E2/pivote-abarrotespos.md`](E2/pivote-abarrotespos.md)) | Equipo | Ángel ≈2 h · Julio _llenar_ · José Rey _llenar_ |
 | 23-nov | E2 | Pipeline medallón con puerta de calidad; extractores de clima y OSM; experimento 2³ con réplicas y bloqueo, 2⁴ contra 2⁴⁻¹; ISO 25010/25012 y plan SQA | Los tres | 5.9 h ([registro de E2](relatoria-E2.md)) |
 | 24 a 27-nov | E2 | Tablero rediseñado, informe del mes, PROFECO (44,844 precios), buscador | Julio | _llenar_ |
-| 30-nov | E3 | Capa oro de 7 tablas, optimización medida (−68 % de tiempo, p < 0.0001), dataset CC BY 4.0 con datasheet, pruebas de oro y no regresión, contrato de la capa oro | Ángel, Julio, José Rey | _llenar_ |
-| 1-dic | E3–E4 | Pronóstico y mapa multivariado (PCA, MANOVA); cierre de la auditoría recibida (6 de 6) y auditoría al equipo de Elías (7 hallazgos); catálogo con fotos; MoProSoft/CMMI y PSP; demo en vivo y guion del Demo Day | Los tres | _llenar_ |
-| 2-dic | E4 | Instalador de Windows probado en CI, instalación de un comando, carga de ventas reales con anonimizado; reporte de inteligencia y modelo de negocio | Ángel, Julio | _llenar_ |
-| 2-dic | E4 | Visita a una tienda de abarrotes en Colima: entrevista de 9 preguntas, demo de las vistas del tablero y propuesta de $199 al mes. Aceptó la prueba de 30 días y firmó la hoja de acuerdo ([`E4/visita-cliente.md`](E4/visita-cliente.md)). Edición del video de evidencia con rostros difuminados | Ángel | _llenar_ |
+| 30-nov | E3 | Capa oro de 7 tablas, optimización medida (−68 % de tiempo, p < 0.0001), dataset CC BY 4.0 con datasheet, pruebas de oro y no regresión, contrato de la capa oro | Ángel, Julio, José Rey | Ángel ≈4.5 h · Julio _llenar_ · José Rey _llenar_ |
+| 1-dic | E3–E4 | Pronóstico y mapa multivariado (PCA, MANOVA); cierre de la auditoría recibida (6 de 6) y auditoría al equipo de Elías (7 hallazgos); catálogo con fotos; MoProSoft/CMMI y PSP; demo en vivo y guion del Demo Day | Los tres | Ángel ≈4 h · Julio _llenar_ · José Rey _llenar_ |
+| 2-dic | E4 | Instalador de Windows probado en CI, instalación de un comando, carga de ventas reales con anonimizado; reporte de inteligencia y modelo de negocio | Ángel, Julio | Ángel ≈6 h · Julio _llenar_ |
+| 2-dic | E4 | Visita a una tienda de abarrotes en Colima: entrevista de 9 preguntas, demo de las vistas del tablero y propuesta de $199 al mes. Aceptó la prueba de 30 días y firmó la hoja de acuerdo ([`E4/visita-cliente.md`](E4/visita-cliente.md)). Edición del video de evidencia con rostros difuminados | Ángel | ≈3 h (visita de 2 h con traslado de ida y vuelta, entrevista y demo; 1 h para entregar las grabaciones y revisar el video) |
+| 3-dic | E4 | App de la tienda instalable en Android, iPhone o iPad que funciona sin internet (registro de ventas y cierre de caja), reflexión de las tres materias y entrega de Análisis | Ángel | ≈2 h |
+
+> **Horas.** Las de Ángel son estimaciones a partir del historial de commits de cada día (repositorio anterior y actual), de la duración de las grabaciones de las asesorías y de lo que duró la visita. Incluyen el tiempo de revisar, correr y probar lo que se hizo con ayuda de IA (sección 7). Julio y José Rey llenan las suyas.
 
 ## 3. Qué decidimos y por qué
 
