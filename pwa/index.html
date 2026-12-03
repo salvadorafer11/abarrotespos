@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AbarrotesPOS · Mi tienda</title>
+<meta name="description" content="Ventas, pronóstico, precios contra el mercado y cierre de caja para tiendas de abarrotes. Funciona sin internet.">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="iconos/favicon-32.png">
+<link rel="apple-touch-icon" href="iconos/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mi tienda">
+<style>
+:root{
+  --azul:#2563eb; --azul-osc:#1d4ed8; --azul-claro:#e8efff; --marino:#0f172a;
+  --amarillo:#facc15; --verde:#15803d; --verde-claro:#e7f6ec; --rojo:#c62828; --rojo-claro:#fdecec;
+  --tinta:#0f172a; --tinta2:#475569; --tinta3:#94a3b8; --linea:#e2e8f0; --fondo:#f4f6fb; --blanco:#fff;
+  --radio:16px; --sombra:0 1px 2px rgba(15,23,42,.06),0 4px 16px rgba(15,23,42,.06);
+  --nav: 68px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--fondo);color:var(--tinta);
+  font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+button,input,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--azul);color:#fff;
+  padding:calc(10px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:12px}
+header img{width:36px;height:36px;border-radius:9px;background:#fff1}
+header h1{font-size:18px;margin:0;font-weight:700;letter-spacing:.2px}
+header small{display:block;font-size:12px;opacity:.85;font-weight:500}
+.estado{margin-left:auto;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#ffffff26}
+.estado.off{background:var(--amarillo);color:var(--marino)}
+main{max-width:980px;margin:0 auto;padding:14px 14px calc(var(--nav) + 24px + env(safe-area-inset-bottom))}
+.vista{display:none}.vista.activa{display:block}
+h2{font-size:20px;margin:6px 2px 12px}
+h3{font-size:15px;margin:0 0 10px;color:var(--tinta2);font-weight:650;text-transform:uppercase;letter-spacing:.5px}
+.tarjeta{background:var(--blanco);border-radius:var(--radio);box-shadow:var(--sombra);padding:16px;margin-bottom:14px}
+.aviso{background:#fff8db;border:1px solid #f5e08a;color:#5b4a00;border-radius:12px;padding:10px 12px;font-size:14px;margin-bottom:14px}
+.rejilla{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:720px){.rejilla.k4{grid-template-columns:repeat(4,minmax(0,1fr))}.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}}
+.kpi{background:var(--blanco);border-radius:14px;box-shadow:var(--sombra);padding:14px}
+.kpi b{display:block;font-size:24px;letter-spacing:-.3px;margin-top:2px}
+.kpi span{font-size:13px;color:var(--tinta2)}
+.delta{font-size:12px;font-weight:650;margin-top:4px}
+.sube{color:var(--verde)}.baja{color:var(--rojo)}
+.nota{font-size:13px;color:var(--tinta2);margin:8px 0 0}
+svg text{font:13px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;fill:var(--tinta2)}
+.fila{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--linea)}
+.fila:first-child{border-top:0}
+.fila .nombre{flex:1;min-width:0}
+.fila .nombre b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fila .nombre small{color:var(--tinta2)}
+.barra{height:8px;border-radius:99px;background:var(--azul-claro);overflow:hidden;margin-top:6px}
+.barra i{display:block;height:100%;background:var(--azul);border-radius:99px}
+.cifra{font-weight:700;white-space:nowrap;text-align:right}
+.etiqueta{font-size:12px;font-weight:650;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.e-caro{background:var(--rojo-claro);color:var(--rojo)}.e-barato{background:var(--verde-claro);color:var(--verde)}.e-igual{background:#eef2f7;color:var(--tinta2)}
+label{display:block;font-size:14px;font-weight:600;color:var(--tinta2);margin:12px 0 6px}
+input,select{width:100%;padding:13px 14px;border:1.5px solid var(--linea);border-radius:12px;background:#fff;font-size:17px}
+input:focus,select:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px #2563eb26}
+.paso{display:flex;align-items:stretch;gap:8px}
+.paso button{width:56px;border:0;border-radius:12px;background:var(--azul-claro);color:var(--azul-osc);font-size:24px;font-weight:700}
+.paso input{text-align:center;font-weight:700}
+.opciones{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.opciones button{padding:12px 8px;border:1.5px solid var(--linea);background:#fff;border-radius:12px;font-weight:600}
+.opciones button.sel{border-color:var(--azul);background:var(--azul-claro);color:var(--azul-osc)}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px;font-weight:700;font-size:17px;background:var(--azul);color:#fff;margin-top:14px}
+.btn:active{background:var(--azul-osc)}
+.btn.sec{background:var(--azul-claro);color:var(--azul-osc)}
+.btn.peligro{background:var(--rojo-claro);color:var(--rojo)}
+.btn[disabled]{opacity:.5}
+.total{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;color:var(--tinta2)}
+.total b{font-size:28px;color:var(--tinta)}
+.quitar{border:0;background:#eef2f7;color:var(--tinta2);width:34px;height:34px;border-radius:10px;font-size:18px}
+.resultado{border-radius:14px;padding:14px;margin-top:14px;font-weight:650}
+.vacio{color:var(--tinta3);text-align:center;padding:18px 0}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#fff;border-top:1px solid var(--linea);
+  display:grid;grid-template-columns:repeat(5,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;background:none;height:var(--nav);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:12px;font-weight:600;color:var(--tinta2)}
+nav button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav button.activa{color:var(--azul)}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav) + 18px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  background:var(--marino);color:#fff;padding:11px 16px;border-radius:12px;font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9;max-width:90vw}
+.toast.ver{opacity:1}
+.modal{position:fixed;inset:0;background:#0f172a80;display:none;align-items:flex-end;justify-content:center;z-index:10;padding:16px}
+.modal.ver{display:flex}
+.modal .tarjeta{width:100%;max-width:460px;margin:0}
+.buscar{margin-bottom:10px}
+a{color:var(--azul-osc)}
+</style>
+</head>
+<body>
+<header>
+  <img src="iconos/icono-192.png" alt="">
+  <div><h1>Mi tienda</h1><small id="sub">AbarrotesPOS</small></div>
+  <span class="estado" id="estado">En línea</span>
+</header>
+
+<main>
+  <!-- INICIO -->
+  <section class="vista activa" id="v-inicio">
+    <div class="aviso" id="aviso-demo" hidden>Las gráficas usan la <b>tienda de prueba</b> mientras cargamos sus ventas. Lo que registre en <b>Vender</b> y <b>Caja</b> sí es suyo y se queda solo en este aparato.</div>
+    <div class="rejilla k4" id="kpis"></div>
+    <div class="dos" style="margin-top:14px">
+      <div class="tarjeta"><h3>Lo que se espera vender</h3><div id="g-pronostico"></div><p class="nota" id="n-pronostico"></p></div>
+      <div class="tarjeta"><h3>Venta por día de la semana</h3><div id="g-semana"></div><p class="nota" id="n-semana"></p></div>
+    </div>
+    <div class="dos">
+      <div class="tarjeta"><h3>Productos que más dejan</h3><div id="l-productos"></div><p class="nota" id="n-productos"></p></div>
+      <div class="tarjeta"><h3>Días especiales</h3><div id="l-eventos"></div><p class="nota">Venta promedio por día. Esos días la mercancía no puede faltar.</p></div>
+    </div>
+  </section>
+
+  <!-- VENDER -->
+  <section class="vista" id="v-vender">
+    <h2>Registrar una venta</h2>
+    <div class="tarjeta">
+      <label for="producto">Producto</label>
+      <input id="producto" list="lista-productos" placeholder="Escriba o elija un producto" autocomplete="off">
+      <datalist id="lista-productos"></datalist>
+      <div class="dos" style="gap:12px">
+        <div><label for="piezas">Piezas</label>
+          <div class="paso"><button type="button" data-paso="-1" aria-label="Menos">−</button><input id="piezas" type="number" inputmode="decimal" min="0" step="1" value="1"><button type="button" data-paso="1" aria-label="Más">+</button></div></div>
+        <div><label for="precio">Precio por pieza ($)</label><input id="precio" type="number" inputmode="decimal" min="0" step="0.5" placeholder="0.00"></div>
+      </div>
+      <label>¿Cómo pagó?</label>
+      <div class="opciones" id="pago">
+        <button type="button" data-pago="efectivo" class="sel">Efectivo</button>
+        <button type="button" data-pago="tarjeta">Tarjeta</button>
+        <button type="button" data-pago="fiado">Fiado</button>
+      </div>
+      <div id="caja-fiado" hidden><label for="cliente">¿A quién se le fía?</label><input id="cliente" placeholder="Un nombre corto o apodo"></div>
+      <button class="btn" id="registrar">Registrar venta</button>
+    </div>
+    <div class="tarjeta">
+      <div class="total"><span>Vendido hoy</span><b id="total-hoy">$0</b></div>
+      <p class="nota" id="resumen-hoy"></p>
+      <div id="ventas-hoy" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <!-- CAJA -->
+  <section class="vista" id="v-caja">
+    <h2>Cierre de caja de hoy</h2>
+    <div class="tarjeta">
+      <label for="fondo">Efectivo con el que abrió la caja ($)</label>
+      <input id="fondo" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
+      <label>Ventas en efectivo registradas hoy</label>
+      <input id="efectivo-hoy" disabled>
+      <label for="retiros">Pagos a proveedores o retiros de hoy ($)</label>
+      <input id="retiros" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
+      <label for="contado">Efectivo que contó al cerrar ($)</label>
+      <input id="contado" type="number" inputmode="decimal" min="0" step="1" placeholder="0">
+      <div id="cuadre"></div>
+      <button class="btn" id="cerrar">Guardar el cierre de hoy</button>
+    </div>
+    <div class="tarjeta"><h3>Últimos cierres</h3><div id="cierres"></div></div>
+  </section>
+
+  <!-- PRECIOS -->
+  <section class="vista" id="v-precios">
+    <h2>Sus precios contra el mercado</h2>
+    <div class="tarjeta">
+      <input class="buscar" id="buscar" placeholder="Buscar producto…">
+      <div id="l-precios"></div>
+      <p class="nota">Mercado = precio de en medio (mediana) que publica PROFECO en tiendas grandes. Toque un producto para cambiar su precio o su costo.</p>
+    </div>
+  </section>
+
+  <!-- MÁS -->
+  <section class="vista" id="v-mas">
+    <h2>Más</h2>
+    <div class="tarjeta" id="t-instalar">
+      <h3>Tener la app en el inicio</h3>
+      <p id="txt-instalar" style="margin:0">Ábrala desde el ícono, como cualquier app. Funciona sin internet.</p>
+      <button class="btn" id="instalar" hidden>Instalar en este aparato</button>
+    </div>
+    <div class="tarjeta">
+      <h3>Sus ventas</h3>
+      <p style="margin:0" id="txt-exportar"></p>
+      <button class="btn" id="exportar">Descargar mis ventas (Excel / CSV)</button>
+      <p class="nota">Con este archivo calculamos su pronóstico y sus gráficas con sus números reales. Sus ventas no se suben a internet: se guardan solo en este aparato hasta que usted las descargue.</p>
+    </div>
+    <div class="tarjeta">
+      <h3>Acerca de</h3>
+      <p style="margin:0" id="acerca"></p>
+      <button class="btn peligro" id="borrar">Borrar mis ventas y cierres de este aparato</button>
+    </div>
+  </section>
+</main>
+
+<nav id="nav">
+  <button class="activa" data-v="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+  <button data-v="vender"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Vender</button>
+  <button data-v="caja"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg>Caja</button>
+  <button data-v="precios"><svg viewBox="0 0 24 24"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Precios</button>
+  <button data-v="mas"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>Más</button>
+</nav>
+
+<div class="modal" id="modal"><div class="tarjeta" id="modal-cuerpo"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+const peso = (n, d = 0) => "$" + Number(n || 0).toLocaleString("es-MX", { minimumFractionDigits: d, maximumFractionDigits: d });
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const hoyISO = () => { const d = new Date(); return new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const DIAS = ["dom", "lun", "mar", "mié", "jue", "vie", "sáb"];
+
+// ---------- almacenamiento local (solo en este aparato) ----------
+const almacen = {
+  leer(k, def) { try { const v = localStorage.getItem("mitienda." + k); return v ? JSON.parse(v) : def; } catch (e) { return def; } },
+  guardar(k, v) { try { localStorage.setItem("mitienda." + k, JSON.stringify(v)); return true; } catch (e) { aviso("No se pudo guardar en este aparato"); return false; } },
+};
+let ventas = almacen.leer("ventas", []);
+let cierres = almacen.leer("cierres", []);
+let catalogo = almacen.leer("catalogo", {});     // ajustes de precio/costo de la dueña
+let D = null;                                     // datos.json
+
+function aviso(t) { const el = $("#toast"); el.textContent = t; el.classList.add("ver"); clearTimeout(aviso.t); aviso.t = setTimeout(() => el.classList.remove("ver"), 2200); }
+
+// ---------- navegación ----------
+$("#nav").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  document.querySelectorAll("nav button").forEach((x) => x.classList.toggle("activa", x === b));
+  document.querySelectorAll(".vista").forEach((v) => v.classList.toggle("activa", v.id === "v-" + b.dataset.v));
+  window.scrollTo(0, 0);
+  if (b.dataset.v === "caja") pintarCaja();
+});
+
+// ---------- conexión ----------
+function estadoRed() { const on = navigator.onLine; const e = $("#estado"); e.textContent = on ? "En línea" : "Sin internet"; e.classList.toggle("off", !on); }
+addEventListener("online", estadoRed); addEventListener("offline", estadoRed); estadoRed();
+
+// ---------- gráficas en SVG (sin librerías: funciona sin internet) ----------
+function lineaPronostico(serie) {
+  const W = 420, H = 220, L = 50, R = 10, T = 12, B = 30;
+  const xs = (i) => L + (i * (W - L - R)) / Math.max(1, serie.length - 1);
+  const max = Math.max(...serie.map((d) => d.max)) * 1.05, min = Math.min(...serie.map((d) => d.min)) * 0.92;
+  const ys = (v) => T + (H - T - B) * (1 - (v - min) / (max - min));
+  const banda = serie.map((d, i) => `${xs(i)},${ys(d.max)}`).join(" ") + " " + serie.map((d, i) => `${xs(i)},${ys(d.min)}`).reverse().join(" ");
+  const linea = serie.map((d, i) => `${i ? "L" : "M"}${xs(i)},${ys(d.v)}`).join("");
+  let ejes = "";
+  for (let k = 0; k <= 3; k++) { const v = min + ((max - min) * k) / 3; ejes += `<line x1="${L}" x2="${W - R}" y1="${ys(v)}" y2="${ys(v)}" stroke="#e2e8f0"/><text x="${L - 6}" y="${ys(v) + 4}" text-anchor="end">${peso(Math.round(v / 100) * 100)}</text>`; }
+  const etiquetas = serie.map((d, i) => { const f = new Date(d.f + "T12:00"); return i % 2 === 0 ? `<text x="${xs(i)}" y="${H - 12}" text-anchor="middle">${DIAS[f.getDay()]} ${f.getDate()}</text>` : ""; }).join("");
+  const puntos = serie.map((d, i) => { const f = new Date(d.f + "T12:00"); const finde = f.getDay() === 0 || f.getDay() === 6;
+    return `<circle cx="${xs(i)}" cy="${ys(d.v)}" r="${finde ? 5 : 3.5}" fill="${finde ? "#facc15" : "#2563eb"}" stroke="#fff" stroke-width="2"><title>${DIAS[f.getDay()]} ${d.f}: ${peso(d.v)} (entre ${peso(d.min)} y ${peso(d.max)})</title></circle>`; }).join("");
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Pronóstico de venta de los próximos días">${ejes}<polygon points="${banda}" fill="#2563eb" opacity=".13"/><path d="${linea}" fill="none" stroke="#2563eb" stroke-width="2.5"/>${puntos}${etiquetas}</svg>`;
+}
+function barras(items, opciones = {}) {
+  const W = 420, H = 190, L = 4, R = 4, T = 22, B = 26, n = items.length, g = 8;
+  const bw = (W - L - R - g * (n - 1)) / n, max = Math.max(...items.map((d) => d.v));
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${esc(opciones.titulo || "")}">` + items.map((d, i) => {
+    const h = ((H - T - B) * d.v) / max, x = L + i * (bw + g), y = H - B - h;
+    return `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="5" fill="${d.resalta ? "#facc15" : "#2563eb"}"><title>${esc(d.n)}: ${peso(d.v)}</title></rect>
+      <text x="${x + bw / 2}" y="${y - 5}" text-anchor="middle">${(d.v / 1000).toFixed(1)}k</text>
+      <text x="${x + bw / 2}" y="${H - 8}" text-anchor="middle">${esc(d.n)}</text>`;
+  }).join("") + "</svg>";
+}
+
+// ---------- INICIO ----------
+function pintarInicio() {
+  const a = D.resumen.actual, b = D.resumen.anterior;
+  const delta = (x, y) => { if (!y) return ""; const p = ((x - y) / y) * 100; return `<div class="delta ${p >= 0 ? "sube" : "baja"}">${p >= 0 ? "▲" : "▼"} ${Math.abs(p).toFixed(1)} % contra los 30 días anteriores</div>`; };
+  $("#kpis").innerHTML = [
+    ["Venta (30 días)", peso(a.venta), delta(a.venta, b.venta)],
+    ["Ganancia (30 días)", peso(a.ganancia), delta(a.ganancia, b.ganancia)],
+    ["Venta por día", peso(a.venta_dia), `<div class="delta" style="color:var(--tinta2)">${a.tickets.toLocaleString("es-MX")} tickets</div>`],
+    ["Vendido a fiado", peso(a.fiado), delta(a.fiado, b.fiado)],
+  ].map(([t, v, d]) => `<div class="kpi"><span>${t}</span><b>${v}</b>${d}</div>`).join("");
+  const p = D.pronostico; const tot = p.reduce((s, d) => s + d.v, 0); const top = [...p].sort((x, y) => y.v - x.v)[0]; const ft = new Date(top.f + "T12:00");
+  $("#g-pronostico").innerHTML = lineaPronostico(p);
+  $("#n-pronostico").innerHTML = `En ${p.length} días se esperan <b>${peso(tot)}</b>. El día más fuerte: <b>${["domingo","lunes","martes","miércoles","jueves","viernes","sábado"][ft.getDay()]} ${ft.getDate()}</b> con ${peso(top.v)}. La sombra es el rango probable` + (D.error_pronostico ? `; el error típico fue de ${D.error_pronostico} % por día.` : ".");
+  const s = D.dias_semana, maxS = Math.max(...s.map((d) => d.v)), minS = Math.min(...s.map((d) => d.v));
+  $("#g-semana").innerHTML = barras(s.map((d) => ({ n: d.d.slice(0, 3), v: d.v, resalta: d.v === maxS || d.v > maxS * 0.97 })), { titulo: "Venta promedio por día de la semana" });
+  const mejor = s.find((d) => d.v === maxS);
+  $("#n-semana").innerHTML = `El <b>${mejor.d}</b> vende ${(((maxS - minS) / minS) * 100).toFixed(0)} % más que el día más flojo. Surta antes del fin de semana.`;
+  const pr = D.productos.slice(0, 6), maxG = pr[0]?.g || 1;
+  $("#l-productos").innerHTML = pr.map((x) => `<div class="fila"><div class="nombre"><b>${esc(x.p)}</b><small>${x.pz.toLocaleString("es-MX")} piezas · vendió ${peso(x.v)}</small><div class="barra"><i style="width:${(x.g / maxG) * 100}%"></i></div></div><div class="cifra">${peso(x.g)}<br><small style="font-weight:500;color:var(--tinta2)">ganancia</small></div></div>`).join("");
+  const [anio, mes] = D.mes_productos.split("-"); const nombreMes = new Date(+anio, +mes - 1, 1).toLocaleDateString("es-MX", { month: "long", year: "numeric" });
+  $("#n-productos").textContent = `Ganancia del mes de ${nombreMes}. El que más se vende no siempre es el que más deja.`;
+  const ev = [...D.eventos].sort((x, y) => y.v - x.v);
+  $("#l-eventos").innerHTML = ev.map((x) => `<div class="fila"><div class="nombre"><b>${esc(x.e)}</b><small>${x.dias} días en el registro</small></div><div class="cifra">${peso(x.v)}</div></div>`).join("");
+  $("#aviso-demo").hidden = !D.es_demo;
+  $("#sub").textContent = D.es_demo ? "Tienda de prueba · datos al " + D.ultimo_dia : "Datos al " + D.ultimo_dia;
+}
+
+// ---------- CATÁLOGO ----------
+function productos() {
+  const lista = {};
+  (D?.precios || []).forEach((x) => { lista[x.p] = { p: x.p, c: x.c, precio: x.tu, costo: x.costo, med: x.med, min: x.min, donde: x.donde }; });
+  Object.entries(catalogo).forEach(([p, aj]) => { lista[p] = Object.assign(lista[p] || { p, c: "general" }, aj); });
+  return lista;
+}
+function pintarListaProductos() {
+  $("#lista-productos").innerHTML = Object.keys(productos()).sort().map((p) => `<option value="${esc(p)}">`).join("");
+}
+
+// ---------- VENDER ----------
+let pago = "efectivo";
+$("#pago").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return; pago = b.dataset.pago;
+  document.querySelectorAll("#pago button").forEach((x) => x.classList.toggle("sel", x === b));
+  $("#caja-fiado").hidden = pago !== "fiado";
+});
+document.querySelectorAll("[data-paso]").forEach((b) => b.addEventListener("click", () => {
+  const i = $("#piezas"); i.value = Math.max(0, (parseFloat(i.value) || 0) + Number(b.dataset.paso));
+}));
+$("#producto").addEventListener("change", () => { const x = productos()[$("#producto").value.trim()]; if (x && x.precio) $("#precio").value = x.precio; });
+$("#registrar").addEventListener("click", () => {
+  const nombre = $("#producto").value.trim(), piezas = parseFloat($("#piezas").value), precio = parseFloat($("#precio").value);
+  if (!nombre) return aviso("Escriba el producto");
+  if (!(piezas > 0)) return aviso("Las piezas deben ser más de 0");
+  if (!(precio > 0)) return aviso("Escriba el precio por pieza");
+  if (pago === "fiado" && !$("#cliente").value.trim()) return aviso("Escriba a quién se le fía");
+  const ahora = new Date(), x = productos()[nombre];
+  if (!x) { catalogo[nombre] = { precio, costo: null, c: "general" }; almacen.guardar("catalogo", catalogo); pintarListaProductos(); }
+  ventas.push({ id: Date.now().toString(36), f: hoyISO(), h: ahora.getHours(), m: ahora.getMinutes(), p: nombre, c: x?.c || "general",
+    pz: piezas, pu: precio, cu: x?.costo ?? null, pago, cli: pago === "fiado" ? $("#cliente").value.trim() : "" });
+  if (almacen.guardar("ventas", ventas)) {
+    aviso(`Venta registrada: ${peso(piezas * precio, 2)}`);
+    $("#producto").value = ""; $("#piezas").value = 1; $("#precio").value = ""; $("#cliente").value = "";
+    pintarVentasHoy();
+  }
+});
+function pintarVentasHoy() {
+  const hoy = ventas.filter((v) => v.f === hoyISO());
+  const tot = hoy.reduce((s, v) => s + v.pz * v.pu, 0), porPago = (k) => hoy.filter((v) => v.pago === k).reduce((s, v) => s + v.pz * v.pu, 0);
+  $("#total-hoy").textContent = peso(tot, 2);
+  $("#resumen-hoy").textContent = hoy.length ? `${hoy.length} ventas · efectivo ${peso(porPago("efectivo"), 2)} · tarjeta ${peso(porPago("tarjeta"), 2)} · fiado ${peso(porPago("fiado"), 2)}` : "";
+  $("#ventas-hoy").innerHTML = hoy.length ? [...hoy].reverse().map((v) => `<div class="fila"><div class="nombre"><b>${esc(v.p)}</b><small>${String(v.h).padStart(2, "0")}:${String(v.m).padStart(2, "0")} · ${v.pz} × ${peso(v.pu, 2)} · ${v.pago}${v.cli ? " (" + esc(v.cli) + ")" : ""}</small></div><div class="cifra">${peso(v.pz * v.pu, 2)}</div><button class="quitar" data-quitar="${v.id}" aria-label="Quitar">×</button></div>`).join("") : `<div class="vacio">Todavía no hay ventas hoy</div>`;
+}
+$("#ventas-hoy").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-quitar]"); if (!b) return;
+  confirmar("¿Quitar esta venta?", "Se borra solo de este aparato.", "Quitar", () => {
+    ventas = ventas.filter((v) => v.id !== b.dataset.quitar); almacen.guardar("ventas", ventas); pintarVentasHoy(); aviso("Venta quitada");
+  });
+});
+
+// ---------- CAJA ----------
+function efectivoHoy() { return ventas.filter((v) => v.f === hoyISO() && v.pago === "efectivo").reduce((s, v) => s + v.pz * v.pu, 0); }
+function pintarCaja() {
+  const borr = almacen.leer("caja_borrador", {});
+  if (borr.f === hoyISO()) { ["fondo", "retiros", "contado"].forEach((k) => { if (borr[k] != null && $("#" + k).value === "") $("#" + k).value = borr[k]; }); }
+  $("#efectivo-hoy").value = peso(efectivoHoy(), 2);
+  cuadre();
+  $("#cierres").innerHTML = cierres.length ? [...cierres].reverse().slice(0, 10).map((c) => {
+    const d = c.contado - c.esperado, clase = Math.abs(d) < 1 ? "e-igual" : d > 0 ? "e-barato" : "e-caro";
+    return `<div class="fila"><div class="nombre"><b>${new Date(c.f + "T12:00").toLocaleDateString("es-MX", { weekday: "long", day: "numeric", month: "short" })}</b><small>Esperado ${peso(c.esperado, 2)} · contado ${peso(c.contado, 2)}</small></div><span class="etiqueta ${clase}">${Math.abs(d) < 1 ? "Cuadró" : (d > 0 ? "Sobró " : "Faltó ") + peso(Math.abs(d), 2)}</span></div>`;
+  }).join("") : `<div class="vacio">Aún no hay cierres guardados</div>`;
+}
+function cuadre() {
+  const fondo = parseFloat($("#fondo").value) || 0, ret = parseFloat($("#retiros").value) || 0, contadoTxt = $("#contado").value;
+  almacen.guardar("caja_borrador", { f: hoyISO(), fondo: $("#fondo").value, retiros: $("#retiros").value, contado: contadoTxt });
+  const esperado = fondo + efectivoHoy() - ret;
+  if (contadoTxt === "") { $("#cuadre").innerHTML = `<div class="resultado" style="background:var(--azul-claro);color:var(--azul-osc)">Debería haber <b>${peso(esperado, 2)}</b> en la caja.</div>`; return; }
+  const d = parseFloat(contadoTxt) - esperado;
+  $("#cuadre").innerHTML = Math.abs(d) < 1
+    ? `<div class="resultado" style="background:var(--verde-claro);color:var(--verde)">La caja cuadra: ${peso(esperado, 2)}.</div>`
+    : `<div class="resultado" style="background:${d > 0 ? "var(--verde-claro)" : "var(--rojo-claro)"};color:${d > 0 ? "var(--verde)" : "var(--rojo)"}">${d > 0 ? "Sobran" : "Faltan"} <b>${peso(Math.abs(d), 2)}</b>. Debería haber ${peso(esperado, 2)}. Revise si quedó alguna venta sin registrar.</div>`;
+}
+["fondo", "retiros", "contado"].forEach((k) => $("#" + k).addEventListener("input", cuadre));
+$("#cerrar").addEventListener("click", () => {
+  if ($("#contado").value === "") return aviso("Escriba el efectivo que contó");
+  const fondo = parseFloat($("#fondo").value) || 0, ret = parseFloat($("#retiros").value) || 0;
+  const c = { f: hoyISO(), fondo, efectivo: efectivoHoy(), retiros: ret, esperado: fondo + efectivoHoy() - ret, contado: parseFloat($("#contado").value) };
+  cierres = cierres.filter((x) => x.f !== c.f).concat(c);
+  if (almacen.guardar("cierres", cierres)) { aviso("Cierre guardado"); pintarCaja(); }
+});
+
+// ---------- PRECIOS ----------
+function pintarPrecios() {
+  const q = $("#buscar").value.trim().toLowerCase();
+  const lista = Object.values(productos()).filter((x) => x.med && x.precio && (!q || x.p.toLowerCase().includes(q)))
+    .map((x) => ({ ...x, dif: (x.precio - x.med) / x.med })).sort((a, b) => b.dif - a.dif);
+  $("#l-precios").innerHTML = lista.length ? lista.map((x) => {
+    const pct = x.dif * 100, clase = pct > 10 ? "e-caro" : pct < -10 ? "e-barato" : "e-igual";
+    const txt = pct > 10 ? `${pct.toFixed(0)} % más caro` : pct < -10 ? `${Math.abs(pct).toFixed(0)} % más barato` : "Parejo";
+    const margen = x.costo ? ` · le deja ${peso(x.precio - x.costo, 2)}` : "";
+    return `<div class="fila" data-editar="${esc(x.p)}" style="cursor:pointer"><div class="nombre"><b>${esc(x.p)}</b><small>Usted ${peso(x.precio, 2)} · mercado ${peso(x.med, 2)}${margen}${x.donde ? " · más barato en " + esc(x.donde) : ""}</small></div><span class="etiqueta ${clase}">${txt}</span></div>`;
+  }).join("") : `<div class="vacio">Sin productos</div>`;
+}
+$("#buscar").addEventListener("input", pintarPrecios);
+$("#l-precios").addEventListener("click", (e) => {
+  const f = e.target.closest("[data-editar]"); if (!f) return;
+  const x = productos()[f.dataset.editar];
+  abrirModal(`<h3>${esc(x.p)}</h3><label for="m-precio">Su precio ($)</label><input id="m-precio" type="number" inputmode="decimal" step="0.5" value="${x.precio ?? ""}">
+    <label for="m-costo">Lo que le cuesta a usted ($)</label><input id="m-costo" type="number" inputmode="decimal" step="0.5" value="${x.costo ?? ""}">
+    <button class="btn" id="m-guardar">Guardar</button><button class="btn sec" id="m-cancelar">Cancelar</button>`);
+  $("#m-cancelar").onclick = cerrarModal;
+  $("#m-guardar").onclick = () => {
+    const p = parseFloat($("#m-precio").value), c = parseFloat($("#m-costo").value);
+    if (!(p > 0)) return aviso("Escriba un precio válido");
+    catalogo[x.p] = Object.assign(catalogo[x.p] || {}, { precio: p, costo: c > 0 ? c : null });
+    almacen.guardar("catalogo", catalogo); cerrarModal(); pintarPrecios(); aviso("Precio guardado");
+  };
+});
+
+// ---------- MÁS: exportar, instalar, borrar ----------
+function csvVentas() {
+  const cab = ["fecha", "hora", "producto", "categoria", "piezas", "precio_unitario", "costo_unitario", "forma_pago", "cliente_fiado"];
+  const q = (t) => /[",\n]/.test(String(t)) ? `"${String(t).replace(/"/g, '""')}"` : String(t);
+  const filas = ventas.map((v) => { const [a, m, d] = v.f.split("-");
+    return [`${d}/${m}/${a}`, v.h, v.p, v.c || "general", v.pz, v.pu.toFixed(2), v.cu != null ? Number(v.cu).toFixed(2) : "", v.pago === "fiado" ? "fiado" : "contado", v.cli || ""].map(q).join(","); });
+  return "﻿" + cab.join(",") + "\n" + filas.join("\n") + "\n";
+}
+function pintarMas() {
+  const dias = new Set(ventas.map((v) => v.f)).size, sinCosto = new Set(ventas.filter((v) => v.cu == null).map((v) => v.p));
+  $("#txt-exportar").innerHTML = ventas.length
+    ? `Tiene <b>${ventas.length}</b> ventas registradas en <b>${dias}</b> día(s).` + (sinCosto.size ? ` Falta el costo de: ${[...sinCosto].slice(0, 4).map(esc).join(", ")}${sinCosto.size > 4 ? "…" : ""} (póngalo en Precios).` : "")
+    : "Todavía no hay ventas registradas en este aparato.";
+  $("#exportar").disabled = !ventas.length;
+  $("#acerca").innerHTML = `AbarrotesPOS · proyecto integrador del TecNM campus Colima.<br>Gráficas con datos al <b>${D?.ultimo_dia || "—"}</b>${D?.es_demo ? " (tienda de prueba)" : ""}. Sus ventas, precios y cierres viven solo en este aparato.`;
+}
+$("#exportar").addEventListener("click", async () => {
+  const nombre = `ventas_tienda_${hoyISO()}.csv`, blob = new Blob([csvVentas()], { type: "text/csv;charset=utf-8" });
+  try {
+    const archivo = new File([blob], nombre, { type: "text/csv" });
+    if (navigator.canShare && navigator.canShare({ files: [archivo] })) { await navigator.share({ files: [archivo], title: "Mis ventas" }); return; }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+});
+$("#borrar").addEventListener("click", () => confirmar("¿Borrar todo lo de este aparato?", "Se borran sus ventas, cierres y precios guardados. Descárguelos antes si los quiere conservar.", "Borrar todo", () => {
+  ventas = []; cierres = []; catalogo = {};
+  ["ventas", "cierres", "catalogo", "caja_borrador"].forEach((k) => localStorage.removeItem("mitienda." + k));
+  pintarTodo(); aviso("Listo, se borró");
+}));
+
+let eventoInstalar = null;
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); eventoInstalar = e; $("#instalar").hidden = false; });
+$("#instalar").addEventListener("click", async () => { if (!eventoInstalar) return; eventoInstalar.prompt(); await eventoInstalar.userChoice; eventoInstalar = null; $("#instalar").hidden = true; });
+(function textoInstalar() {
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const instalada = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  if (instalada) $("#txt-instalar").textContent = "Ya está instalada en este aparato. Ábrala desde su ícono; funciona sin internet.";
+  else if (ios) $("#txt-instalar").innerHTML = "En iPhone o iPad (Safari): toque <b>Compartir</b> <span aria-hidden='true'>⬆︎</span> y luego <b>Agregar a inicio</b>.";
+  else $("#txt-instalar").innerHTML = "En Android (Chrome): toque el botón de abajo, o el menú <b>⋮</b> y luego <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.";
+})();
+
+// ---------- modal ----------
+function abrirModal(html) { $("#modal-cuerpo").innerHTML = html; $("#modal").classList.add("ver"); }
+function cerrarModal() { $("#modal").classList.remove("ver"); }
+$("#modal").addEventListener("click", (e) => { if (e.target.id === "modal") cerrarModal(); });
+function confirmar(titulo, texto, si, accion) {
+  abrirModal(`<h3>${esc(titulo)}</h3><p style="margin:0">${esc(texto)}</p><button class="btn peligro" id="c-si">${esc(si)}</button><button class="btn sec" id="c-no">Cancelar</button>`);
+  $("#c-no").onclick = cerrarModal; $("#c-si").onclick = () => { cerrarModal(); accion(); };
+}
+
+// ---------- arranque ----------
+function pintarTodo() { if (D) pintarInicio(); pintarListaProductos(); pintarVentasHoy(); pintarCaja(); pintarPrecios(); pintarMas(); }
+fetch("datos.json", { cache: "no-cache" }).then((r) => r.json()).then((d) => { D = d; pintarTodo(); })
+  .catch(() => { pintarTodo(); $("#kpis").innerHTML = `<div class="aviso" style="grid-column:1/-1">No se pudieron cargar las gráficas. Abra la app una vez con internet para guardarlas.</div>`; });
+document.querySelector('nav button[data-v="mas"]').addEventListener("click", pintarMas);
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+</script>
+</body>
+</html>

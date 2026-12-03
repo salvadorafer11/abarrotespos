@@ -1,0 +1,59 @@
+name: App de la tienda
+
+# Publica la app instalable (pwa/) en GitHub Pages: https://salvadorafer11.github.io/abarrotespos/
+# Se abre desde el navegador y se instala en Android, iPhone/iPad o la computadora.
+# Antes de publicar regenera pwa/datos.json desde la capa oro, así la app siempre
+# muestra los números del último análisis.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "pwa/**"
+      - "data/oro/**"
+      - "laboratorio/resultados/**"
+      - ".github/workflows/app.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Datos de la app desde la capa oro
+        run: |
+          pip install pandas
+          python pwa/exportar.py
+
+      - name: Armar el sitio (solo lo que usa el navegador)
+        run: |
+          mkdir -p _site/iconos
+          cp pwa/index.html pwa/manifest.webmanifest pwa/sw.js pwa/datos.json _site/
+          cp pwa/iconos/*.png _site/iconos/
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - id: despliegue
+        uses: actions/deploy-pages@v4

@@ -1,6 +1,6 @@
 # Guion de la demostración en la tienda (25 minutos)
 
-Para la visita a la tienda piloto. Complementa [`visita-nayeli.md`](visita-nayeli.md), que trae el antes, el después y la grabación.
+Para la visita a la tienda piloto. Complementa [`visita-preparacion.md`](visita-preparacion.md), que trae el antes, el después y la grabación.
 
 **Regla de oro:** ella habla más que tú. Muestra solo lo que responde a lo que ella dijo que le preocupa.
 
@@ -58,7 +58,7 @@ Al terminar: botón **"Volver a la demo"**.
 
 > "Muchas gracias, de verdad me ayuda mucho. ¿Me dejaría grabar 30 segundos su opinión, solo su voz o sus manos, sin su cara ni el nombre de la tienda? O si prefiere, me escribe unas líneas con lo que le pareció."
 
-Ver [`visita-nayeli.md`](visita-nayeli.md#grabación-bono-de-cliente-real-5).
+Ver [`visita-preparacion.md`](visita-preparacion.md#grabación-bono-de-cliente-real-5).
 
 ## Si algo falla en la laptop
 

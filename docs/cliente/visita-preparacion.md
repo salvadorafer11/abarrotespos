@@ -1,11 +1,13 @@
-# Visita al cliente — jueves 3 de diciembre
+# Visita a la tienda piloto: guía de preparación
 
-**Situación:** después de tocar varias tiendas sin éxito, la prima de Ángel (Nayeli) aceptó
-recibirnos. Es **la única oportunidad** antes de la entrega del 4, así que no se improvisa.
+> **Ya se hizo.** La visita fue el **miércoles 2 de diciembre**. Resultado: la dueña aceptó la prueba de 30 días a $199 al mes y firmó la hoja de acuerdo. Todo lo que pasó está en [`../E4/visita-cliente.md`](../E4/visita-cliente.md). Este documento queda como la guía con la que nos preparamos.
 
-**Qué es:** una simulación de venta real. Ella no tiene que comprar nada. Nosotros la tratamos
-**exactamente como a un cliente de verdad**, porque de ahí sale la evidencia de la entrega —
-y porque si el sistema le sirve, más adelante sí puede ser venta.
+**Situación:** después de tocar varias tiendas sin éxito, la dueña de una tienda de abarrotes en
+Colima aceptó recibirnos. Era **la única oportunidad** antes de la entrega del 4, así que no se improvisa.
+
+**Qué es:** una visita de venta. Primero entender cómo trabaja su tienda, después enseñarle el
+sistema con lo que le sirve y al final ofrecerle la prueba de 30 días. De ahí sale la evidencia
+de la entrega y, si el sistema le sirve, un cliente que paga.
 
 ---
 
@@ -19,7 +21,7 @@ y porque si el sistema le sirve, más adelante sí puede ser venta.
 
 ### Mensaje para mandarle (WhatsApp, martes 1)
 
-> Prima, muchas gracias otra vez por el paro. Para no quitarle mucho tiempo el jueves y llegar
+> Buenas tardes, muchas gracias por recibirnos. Para no quitarle mucho tiempo en la visita y llegar
 > ya preparado, ¿me puede contestar unas preguntitas rápidas? Así le llevo el sistema ya
 > acomodado a lo que usted maneja y nomás se lo enseño.
 >
@@ -90,7 +92,7 @@ Tiempo total: 25–30 minutos. **No más.**
 ### Lo que NO hay que hacer
 
 - Enseñar las cinco pantallas. **Dos o tres, las que le duelan.**
-- Hablar de la escuela todo el rato. Es una venta simulada, no una exposición.
+- Hablar de la escuela todo el rato. Es una visita de venta, no una exposición.
 - Prometer cosas que el sistema no hace. Si pregunta algo que no existe: *"eso todavía no, está en desarrollo"*.
 - Decir precios cerrados. *"Eso lo vemos con calma si le interesa"*.
 
@@ -102,7 +104,7 @@ Tiempo total: 25–30 minutos. **No más.**
 
 Luego, al llegar:
 
-- [ ] Vaciar la ficha a `docs/cliente/visita-2026-12-03.md` del repositorio
+- [x] Vaciar la ficha al repositorio: quedó en [`docs/E4/visita-cliente.md`](../E4/visita-cliente.md)
 - [ ] **Sin datos personales**: nada de nombre completo, teléfono, dirección ni fotos de ella o
       del negocio. Se escribe *"negocio del giro X, en Colima"*. Es regla fija del proyecto
 - [ ] Anotar las **3 cosas que más le llamaron** y las **3 objeciones** que puso
@@ -163,7 +165,7 @@ Luego, al llegar:
 
 ### Después de la visita (jueves en la noche)
 
-- [ ] Pasar la grabación o la foto de la carta a `docs/cliente/evidencia/` (sin cara, nombre ni dirección)
+- [x] La grabación **no** entra al repositorio: se editó con rostros y domicilio difuminados y se entrega por Classroom
 - [ ] Llenar la ficha de visita con lo que dijo: problema, módulo que más le sirvió, precio que pagaría
-- [ ] Actualizar `docs/E4/modelo-negocio.md` con el precio real que dijo (en lugar del supuesto)
+- [x] Actualizar `docs/E4/modelo-negocio.md` con el precio que aceptó
 - [ ] Mandármelo para meterlo al reporte de inteligencia y a la ficha E4

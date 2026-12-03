@@ -47,6 +47,8 @@ fuentes -> data/bronce (respuesta exacta + .meta.json con SHA-256)
 
 **Para dejarlo funcionando en cualquier computadora (equipo o tienda): [`INSTALAR.md`](INSTALAR.md)** · Windows: doble clic en `iniciar.bat`.
 
+**App para la tableta o el celular de la tienda (Android, iPhone, iPad, sin internet): https://salvadorafer11.github.io/abarrotespos/** · código en [`pwa/`](pwa/).
+
 
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate

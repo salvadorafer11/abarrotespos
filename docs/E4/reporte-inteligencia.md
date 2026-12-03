@@ -4,6 +4,8 @@
 
 > **Importante.** Estas cifras salen de una **tienda de demostración**: ventas simuladas con el comportamiento típico de una tienda de barrio en Colima. Cuando cargues tus ventas reales, el sistema vuelve a calcular todo esto con **tus** números. Lo que aquí se prueba es que el método funciona.
 
+> **Lo que confirmó una tienda real (2-dic).** La dueña de una tienda de abarrotes en Colima nos dijo que se le acaba la mercancía de abarrotes en los días de mucha venta (hallazgos 1 y 2), que pone el precio sugerido del proveedor sin compararlo (hallazgo 3) y que el producto que más vende, el refresco, no es el que más le deja, la cerveza. Aceptó probar el sistema 30 días; con sus ventas este reporte se recalcula ([`visita-cliente.md`](visita-cliente.md)).
+
 ---
 
 ## Hallazgo 1 · La quincena y el fin de semana juntos te dejan casi 50 % más
