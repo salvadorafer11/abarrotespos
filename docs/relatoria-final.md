@@ -19,7 +19,7 @@ Un observatorio de datos que un cliente real pudiera usar y pagar. Primero fue *
 | hasta 13-nov | E0–E1 | ObraPrecio: extractores, capa bronce, pronóstico y CI (repositorio anterior) | Equipo | _llenar_ |
 | 18 y 20-nov | — | Asesorías con el profe Mónico: pymes con ventas pero sin analítica; el producto debe venderse | Ángel | _llenar_ |
 | 22-nov | — | Cambio de tema a AbarrotesPOS ([`E2/pivote-abarrotespos.md`](E2/pivote-abarrotespos.md)) | Equipo | _llenar_ |
-| 23-nov | E2 | Pipeline medallón con puerta de calidad; extractores de clima y OSM; experimento 2³ con réplicas y bloqueo, 2⁴ contra 2⁴⁻¹; ISO 25010/25012 y plan SQA | Los tres | _llenar_ |
+| 23-nov | E2 | Pipeline medallón con puerta de calidad; extractores de clima y OSM; experimento 2³ con réplicas y bloqueo, 2⁴ contra 2⁴⁻¹; ISO 25010/25012 y plan SQA | Los tres | 5.9 h ([registro de E2](relatoria-E2.md)) |
 | 24 a 27-nov | E2 | Tablero rediseñado, informe del mes, PROFECO (44,844 precios), buscador | Julio | _llenar_ |
 | 30-nov | E3 | Capa oro de 7 tablas, optimización medida (−68 % de tiempo, p < 0.0001), dataset CC BY 4.0 con datasheet, pruebas de oro y no regresión, contrato de la capa oro | Ángel, Julio, José Rey | _llenar_ |
 | 1-dic | E3–E4 | Pronóstico y mapa multivariado (PCA, MANOVA); cierre de la auditoría recibida (6 de 6) y auditoría al equipo de Elías (7 hallazgos); catálogo con fotos; MoProSoft/CMMI y PSP; demo en vivo y guion del Demo Day | Los tres | _llenar_ |
@@ -60,12 +60,12 @@ Un observatorio de datos que un cliente real pudiera usar y pagar. Primero fue *
 ### Ingeniería de Datos
 **Julio:** _pendiente_
 
-**Ángel:** _pendiente_
+**Ángel:** Del profe Román me quedo con *GIGO*: la calidad de la ingesta pone el techo de todo lo demás, y ningún modelo arregla un dato mal capturado. Yo no llevo la parte de datos, pero la usé a diario: todo mi análisis lee solo la capa oro, y sus números solo valen porque antes pasaron por bronce (con su SHA-256) y por la puerta de calidad de plata. Cuando escribí el cargador de ventas de la tienda (`extractores/ventas_cliente.py`) apliqué los controles de monitoreo temprano que vimos en clase: primero el esquema (si falta una columna obligatoria, no carga nada), luego la fecha válida, y los nombres de los clientes de fiado se cambian por claves `F001` antes de guardar. Los tickets con cantidades o precios fuera de rango no se borran: se van a cuarentena con su motivo, porque eliminar registros mete sesgo. Eso es lo que enseña la demo de la caja del día con tres tickets malos a propósito. La visita me dio otra lección de ingesta: la clienta lleva sus ventas en libreta, así que su primera carga será captura a mano, el punto donde más errores entran. Por eso la plantilla valida al cargar y no después. Y del experimento factorial salió algo que Román repetía sobre formatos: guardar en Parquet hizo el pipeline 81 % más rápido que en CSV.
 
 **José Rey:** _pendiente_
 
 ### Análisis Estadístico
-**Ángel:** _pendiente_
+**Ángel:** Lo que más me deja la materia del profe Mónico es elegir el modelo por evidencia y no por gusto. En el pronóstico seguí el orden que vimos en la unidad 3: primero la tendencia, después la estacionalidad y al final lo irregular. Elegí la descomposición **multiplicativa** porque la amplitud semanal crece con el nivel (la "boca de cocodrilo"), comprobé la estacionariedad (Dickey-Fuller, p = 0.00004) y leí la ACF con picos cada 7 días. Comparé seis modelos con 28 días que no habían visto y ganó la regresión con calendario (MAPE 6.1 %), pero la escogí porque además sus residuos son ruido blanco (Ljung-Box p = 0.67 y 0.36). De la unidad 2 aprendí a decirlo bien: no rechazar H₀ no prueba que no haya autocorrelación, solo que no hay evidencia de ella. En el factorial 2³ de E2 usé ANOVA con bloque y la t de Welch para confirmar el 81 % de mejora. En el multivariado, como se rechazó la normalidad (Mardia y Henze-Zirkler) y Box M dio p = 0.017, leí Pillai y no Wilks. Así salió que la quincena en fin de semana sube la ganancia 49 % (interacción p = 0.006). Lo más difícil fue comunicarlo: decirle a la dueña "en un día de $8,000 son como $500 arriba o abajo" en lugar de un intervalo del 95 %. Y apliqué el algoritmo del profe para las ideas: ¿me van a pagar?, ¿tengo por lo menos un cliente? La respuesta llegó el 2 de diciembre, cuando una tienda real aceptó la prueba a $199 al mes.
 
 **Julio:** _pendiente_
 
@@ -74,7 +74,7 @@ Un observatorio de datos que un cliente real pudiera usar y pagar. Primero fue *
 ### Calidad en los Sistemas de Información
 **José Rey:** _pendiente_
 
-**Ángel:** _pendiente_
+**Ángel:** De la maestra Isis entendí la cadena error → defecto → fallo y que se corrige el defecto, no el síntoma. Por eso cada relatoría trae sus defectos con causa y corrección, y cuando el equipo de Elías nos auditó, cerramos los 6 hallazgos con una prueba que se puede volver a correr, no con una promesa. Cuando nos tocó auditar a nosotros (7 hallazgos, uno crítico: su CI en rojo desde E3), aprendí lo que vimos de la contabilización de defectos: cada hallazgo necesita evidencia que otro pueda reproducir (archivo y línea), severidad y una forma de verificar la corrección. Del primer principio de la calidad total, el enfoque al cliente, la visita me dio la prueba más clara: en ISO 25010 teníamos la capacidad de interacción en 0 de 5 tareas porque nadie del sector lo había usado, y en 20 minutos la dueña nos dijo qué le sirve (control de ventas y surtido) y qué le sobra (la vista de fiado, porque ella no fía). Y la lección de la unidad 2 que más sentí fue que la gestión del tiempo es una estrategia de calidad: si se aprieta el tiempo sin recortar el alcance, la víctima es la calidad. En la última semana, el instalador, la visita y la edición del video compitieron por las mismas noches, y lo que se sacrificó fue el margen para revisar con calma.
 
 **Julio:** _pendiente_
 
