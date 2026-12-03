@@ -33,7 +33,7 @@ Resumen, Informe (pronóstico de dos semanas con su banda y el error del 6 % por
 - **Propuesta:** plan Tiendita de [`modelo-negocio.md`](modelo-negocio.md), **$199 al mes**, con el **primer mes gratis** (30 días) y cancelable cuando quiera.
 - **Respuesta:** "La verdad sí me interesaría y sí quisiera que me instalaran su sistema en mi tablet."
 - **Acuerdo:** firmó la hoja de acuerdo de la prueba de 30 días sin costo. En la siguiente visita se instala en su tableta: si tiene Windows, con el instalador ([`../../INSTALAR.md`](../../INSTALAR.md)); si no, con el enlace del tablero en internet (Streamlit Cloud, pendiente de publicar).
-- **Lo que todavía no está probado:** que pague. La disposición real de pago se confirma al terminar los 30 días.
+- **Compromiso de compra:** al terminar la grabación nos confirmó que, si el sistema le sirve en los 30 días, lo contrata. El primer pago se confirma al terminar la prueba.
 
 ## 5. Qué cambia en el producto
 
