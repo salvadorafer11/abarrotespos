@@ -2,7 +2,21 @@
 
 Guía para dejarlo funcionando **a la primera**, en la laptop del equipo o en la de una tienda.
 
-## Lo más fácil: el instalador de Windows (sin instalar nada más)
+## En la tableta o el celular de la tienda (Android, iPhone, iPad): un enlace
+
+**https://salvadorafer11.github.io/abarrotespos/**
+
+1. Abre el enlace **una vez con internet** (Chrome en Android, Safari en iPhone o iPad).
+2. Instálala como app:
+   - **Android:** menú **⋮ → Instalar app** (o *Agregar a pantalla principal*), o el botón **Instalar** en la pestaña *Más*.
+   - **iPhone / iPad:** botón **Compartir ⬆︎ → Agregar a inicio**.
+3. Ya queda un ícono **Mi tienda** en el inicio. Abre y funciona **sin internet**: el resumen, el pronóstico de 14 días, los precios contra PROFECO, el registro de ventas y el **cierre de caja**.
+
+Las ventas que registra la dueña se guardan **solo en ese aparato** (no se suben a internet). En *Más → Descargar mis ventas* salen en un CSV con el formato de la plantilla, listo para *Cargar ventas de la tienda…* en el instalador o para `python -m extractores.ventas_cliente`. Con internet, la app toma sola los números nuevos que publica el flujo **App de la tienda** (`.github/workflows/app.yml`).
+
+> La app es una PWA (página web instalable): no pasa por Play Store ni App Store, se actualiza sola y pesa menos de 1 MB. El código está en [`pwa/`](pwa/).
+
+## Lo más fácil en computadora: el instalador de Windows (sin instalar nada más)
 
 1. Baja **`AbarrotesPOS-Instalador-<versión>.exe`** de GitHub → **Releases → instalador**. Siempre es la versión más nueva, porque se arma sola con cada cambio que entra a `main`.
 2. Doble clic → **Siguiente → Instalar**. No pide administrador y trae su propio Python adentro.
