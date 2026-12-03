@@ -24,7 +24,7 @@ Un observatorio de datos que un cliente real pudiera usar y pagar. Primero fue *
 | 30-nov | E3 | Capa oro de 7 tablas, optimización medida (−68 % de tiempo, p < 0.0001), dataset CC BY 4.0 con datasheet, pruebas de oro y no regresión, contrato de la capa oro | Ángel, Julio, José Rey | _llenar_ |
 | 1-dic | E3–E4 | Pronóstico y mapa multivariado (PCA, MANOVA); cierre de la auditoría recibida (6 de 6) y auditoría al equipo de Elías (7 hallazgos); catálogo con fotos; MoProSoft/CMMI y PSP; demo en vivo y guion del Demo Day | Los tres | _llenar_ |
 | 2-dic | E4 | Instalador de Windows probado en CI, instalación de un comando, carga de ventas reales con anonimizado; reporte de inteligencia y modelo de negocio | Ángel, Julio | _llenar_ |
-| _fecha_ | E4 | Visita a la tienda piloto | Ángel | _llenar_ |
+| 2-dic | E4 | Visita a una tienda de abarrotes en Colima: entrevista de 9 preguntas, demo de las vistas del tablero y propuesta de $199 al mes. Aceptó la prueba de 30 días y firmó la hoja de acuerdo ([`E4/visita-cliente.md`](E4/visita-cliente.md)). Edición del video de evidencia con rostros difuminados | Ángel | _llenar_ |
 
 ## 3. Qué decidimos y por qué
 
@@ -37,6 +37,7 @@ Un observatorio de datos que un cliente real pudiera usar y pagar. Primero fue *
 | Excluir del dataset abierto los fiados y la competencia | Publicar todo | Minimización de datos; OpenStreetMap es ODbL, incompatible con CC BY 4.0 |
 | Pronóstico: regresión con calendario | El de menor RMSE (SARIMAX) | Sus residuos tenían patrón (Ljung-Box p < 0.001); el elegido pasa (p = 0.36) con apenas $36 más de error al día |
 | Leer Pillai en la MANOVA | Wilks | No hay normalidad multivariada y Box M da p = 0.017; Pillai es el más robusto |
+| En la visita, demo con la tienda simulada y aviso al empezar | Capturar sus ventas antes de la demo | No tenía ventas capturadas (lleva libreta). Avisarle evita que crea que los números son suyos; sus ventas entran en la prueba de 30 días |
 
 ## 4. Qué salió mal y cómo lo corregimos
 
@@ -89,7 +90,7 @@ Un observatorio de datos que un cliente real pudiera usar y pagar. Primero fue *
 
 | Integrante | Herramienta | Para qué |
 |---|---|---|
-| Ángel | Claude | Programar los scripts de análisis, medición, instalador y demo; redactar borradores de documentos y mensajes del equipo. Revisé, corrí y puedo explicar cada resultado |
+| Ángel | Claude | Programar los scripts de análisis, medición, instalador y demo; redactar borradores de documentos y mensajes del equipo; editar el video de la visita (sincronía con la grabadora, subtítulos y difuminado de rostros). Revisé, corrí y puedo explicar cada resultado |
 | Julio | Claude (Claude Code) | Extractor de PROFECO, tablero, catálogo, pruebas y contrato de la capa oro (ver [relatoría E3](relatoria-E3.md)) |
 | José Rey | Codex (ChatGPT) | Pruebas de oro y no regresión, métricas, ISO 25012, MoProSoft/CMMI y PSP |
 

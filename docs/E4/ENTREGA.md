@@ -12,11 +12,11 @@ AbarrotesPOS le dice a una tienda de barrio cuánto va a vender las próximas do
 |---|---|---|
 | Pitch (20) | [`pitch-demo-day.md`](pitch-demo-day.md): guion de 7 min por las tres preguntas del cliente | Listo para el 2-dic |
 | Demo en vivo (20) | `python -m demo.caja_del_dia`: llegan 203 tickets → bronce con SHA-256 → puerta de calidad (3 a cuarentena con motivo) → oro → tablero. Plan B: video del flujo | Listo; falta grabar el video plan B |
-| Reporte de inteligencia (20) | [`reporte-inteligencia.md`](reporte-inteligencia.md): 3 hallazgos para el dueño (quincena × fin de semana, pronóstico, precios contra PROFECO), con evidencia, incertidumbre y recomendaciones | Listo (se actualiza con la visita) |
+| Reporte de inteligencia (20) | [`reporte-inteligencia.md`](reporte-inteligencia.md): 3 hallazgos para el dueño (quincena × fin de semana, pronóstico, precios contra PROFECO), con evidencia, incertidumbre, recomendaciones y lo que confirmó la tienda real | Listo |
 | Reporte técnico y relatoría final (20) | `docs/reporte-final.pdf` (lo pide Classroom; lo arma Julio) y [`../relatoria-final.md`](../relatoria-final.md) (cronología, decisiones y defectos listos; falta la reflexión de cada integrante y sus horas) | En curso (4-dic) |
 | Preguntas cruzadas (10) | Banco de preguntas por materia en [`pitch-demo-day.md`](pitch-demo-day.md#preguntas-cruzadas-cada-quien-debe-poder-contestar-estas) | Repasar antes del pitch |
-| Modelo de negocio (10) | [`modelo-negocio.md`](modelo-negocio.md): cliente, precio, costo de operar y margen | Listo (supuestos a validar el 3-dic) |
-| Bono cliente real (+5) | Carta o video del dueño de la tienda piloto | Visita el 3-dic |
+| Modelo de negocio (10) | [`modelo-negocio.md`](modelo-negocio.md): cliente, precio, costo de operar y margen; precio presentado a una tienda real | Listo |
+| Bono cliente real (+5) | [`visita-cliente.md`](visita-cliente.md): visita del 2-dic a una tienda de abarrotes en Colima. Entrevista de 9 preguntas, demo, opinión de la clienta y propuesta de $199 al mes: aceptó la prueba de 30 días sin costo y firmó la hoja de acuerdo. Video editado con rostros difuminados (fuera del repositorio, se entrega por Classroom) | Hecho |
 | Bono Sello TDL (+5) | Criterios del sello con evidencia | Por evaluar |
 
 ## Evidencia por materia (lo que E4 integra)
@@ -34,4 +34,4 @@ AbarrotesPOS le dice a una tienda de barrio cuánto va a vender las próximas do
 | Relatoría final con la reflexión de cada integrante sobre las tres materias | Los tres |
 | Video de 2 minutos para el portafolio | Julio |
 | MoProSoft/CMMI y retrospectiva PSP (Calidad E3, pendiente) | José Rey |
-| Evidencia de la visita (carta o video, sin datos personales) | Ángel |
+| ~~Evidencia de la visita~~ (hecha el 2-dic: [`visita-cliente.md`](visita-cliente.md) y video editado) | Ángel |

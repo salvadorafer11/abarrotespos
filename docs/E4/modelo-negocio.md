@@ -6,7 +6,9 @@
 
 **Modelo:** renta mensual (reporte por suscripción, uno de los modelos de la guía del proyecto).
 
-> Las cifras de esta página son **supuestos de trabajo**, marcados así. Se validan con el cliente piloto el jueves 3 de diciembre: ¿cuánto pagaría?, ¿qué le sirve más?, ¿cuánto tiempo de soporte necesita?
+> Las cifras marcadas como **supuesto** siguen siéndolo hasta tener tiendas que paguen.
+>
+> **Validación del 2 de diciembre** ([`visita-cliente.md`](visita-cliente.md)): se le presentó el plan Tiendita a **$199 al mes** con el primer mes gratis a la dueña de una tienda de abarrotes en Colima. Respondió que sí le interesa, pidió que se lo instalemos en su tableta y firmó la hoja de acuerdo de la prueba de 30 días. Lo que **no** está validado todavía: que pague al terminar la prueba y cuántas horas de soporte necesita.
 
 ## Precio
 
@@ -50,6 +52,7 @@
 
 ## Siguiente paso
 
-1. **Jueves 3:** visita a la tienda piloto. Preguntar disposición de pago y qué módulo le sirve más.
-2. Conseguir una **carta o video** del dueño diciendo que lo usaría (bono de +5 en E4).
+1. ~~Visita a la tienda piloto~~ **Hecha el 2-dic:** aceptó la prueba de 30 días a $199 al mes y lo que más le interesó fue tener mejor control de sus ventas.
+2. Instalar el sistema en su tableta y capturar con ella su primera semana de ventas (las lleva en libreta).
 3. Correr el pipeline con sus ventas reales (`pos_cliente`) y ver si los hallazgos se sostienen.
+4. Al día 30, confirmar si paga y medir las horas de soporte reales para corregir el costo de $100 al mes.
