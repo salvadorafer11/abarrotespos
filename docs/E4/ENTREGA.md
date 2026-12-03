@@ -12,6 +12,7 @@ AbarrotesPOS le dice a una tienda de barrio cuánto va a vender las próximas do
 |---|---|---|
 | Pitch (20) | [`pitch-demo-day.md`](pitch-demo-day.md): guion de 7 min por las tres preguntas del cliente | Listo para el 2-dic |
 | Demo en vivo (20) | `python -m demo.caja_del_dia`: llegan 203 tickets → bronce con SHA-256 → puerta de calidad (3 a cuarentena con motivo) → oro → tablero. Plan B: video del flujo | Listo; falta grabar el video plan B |
+| App para la tienda | [App instalable](https://salvadorafer11.github.io/abarrotespos/) en Android, iPhone o iPad, sin internet: resumen, pronóstico, precios contra PROFECO, registro de ventas y cierre de caja ([`pwa/`](../../pwa/)). Es la que se instala a la clienta | Lista |
 | Reporte de inteligencia (20) | [`reporte-inteligencia.md`](reporte-inteligencia.md): 3 hallazgos para el dueño (quincena × fin de semana, pronóstico, precios contra PROFECO), con evidencia, incertidumbre, recomendaciones y lo que confirmó la tienda real | Listo |
 | Reporte técnico y relatoría final (20) | `docs/reporte-final.pdf` (lo pide Classroom; lo arma Julio) y [`../relatoria-final.md`](../relatoria-final.md) (cronología, decisiones y defectos listos; falta la reflexión de cada integrante y sus horas) | En curso (4-dic) |
 | Preguntas cruzadas (10) | Banco de preguntas por materia en [`pitch-demo-day.md`](pitch-demo-day.md#preguntas-cruzadas-cada-quien-debe-poder-contestar-estas) | Repasar antes del pitch |
