@@ -66,7 +66,7 @@ Calidad, no de Ingeniería de Datos) y se agregan el martes para la entrega fina
 ### 🟡 Martes 1 — tapar huecos
 
 - **Ángel:** mandar mensaje a Elías para acordar la **auditoría cruzada** (lleva pendiente desde E2).
-- **Ángel:** mandar a Nayeli las **preguntas previas** (ver `docs/cliente/visita-nayeli.md`).
+- **Ángel:** mandar a la dueña las **preguntas previas** (ver `docs/cliente/visita-preparacion.md`).
 - **José Rey:** terminar ISO 25012 del dataset publicado y la auditoría.
 - **Julio:** unir sus 8 commits, completar su parte de la relatoría.
 - **Todos:** cada quien escribe su párrafo de la relatoría y su declaración de uso de IA.
@@ -78,9 +78,9 @@ Calidad, no de Ingeniería de Datos) y se agregan el martes para la entrega fina
 - Imprimir: guía de venta, ficha de visita, preguntas previas.
 - Repositorio limpio: CI verde, nada sin unir, etiqueta lista.
 
-### 🔵 Jueves 3 — visita a Nayeli
+### 🔵 Jueves 3 — visita a la tienda piloto
 
-- Ir, hacer la entrevista y la demostración (ver `docs/cliente/visita-nayeli.md`).
+- Ir, hacer la entrevista y la demostración (ver `docs/cliente/visita-preparacion.md`).
 - **Mismo día, en la noche:** vaciar la ficha de visita al repositorio, sin datos personales.
 
 ### ⚫ Viernes 4 — entrega final

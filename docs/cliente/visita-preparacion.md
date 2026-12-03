@@ -1,6 +1,6 @@
 # Visita al cliente — jueves 3 de diciembre
 
-**Situación:** después de tocar varias tiendas sin éxito, la prima de Ángel (Nayeli) aceptó
+**Situación:** después de tocar varias tiendas sin éxito, la prima de Ángel aceptó
 recibirnos. Es **la única oportunidad** antes de la entrega del 4, así que no se improvisa.
 
 **Qué es:** una simulación de venta real. Ella no tiene que comprar nada. Nosotros la tratamos
