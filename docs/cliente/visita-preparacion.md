@@ -129,7 +129,7 @@ Luego, al llegar:
 | Qué | Cómo dejarlo listo el miércoles en la noche |
 |---|---|
 | **Tablero real** en la laptop | `iniciar.bat` (ver `INSTALAR.md`). Que abra **sin internet**: pruébalo con el wifi apagado |
-| **Prototipo** en el celular | https://claude.ai/artifact/F5ByREZVUj8egRiEAQXavi (respaldo si la laptop falla) |
+| **La app** en el celular | https://salvadorafer11.github.io/abarrotespos/ (respaldo si la laptop falla; funciona sin internet) |
 | **Plantilla de ventas** | `docs/cliente/plantilla_ventas.csv` abierta en Excel, para llenarla con ella (aunque sean 10 ventas de su libreta) |
 | Demo de la caja del día | `.venv\Scripts\python -m demo.caja_del_dia`: enseña cómo el sistema atrapa errores de captura |
 

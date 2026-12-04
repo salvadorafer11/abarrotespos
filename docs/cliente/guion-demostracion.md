@@ -66,7 +66,7 @@ Ver [`visita-preparacion.md`](visita-preparacion.md#grabación-bono-de-cliente-r
 |---|---|
 | El tablero no abre | Botón **"Abrir tablero"** en la ventana de AbarrotesPOS |
 | La ventana dice "No arrancó" | Cerrar y volver a abrir. Si sigue, usar el prototipo del celular |
-| No hay laptop | Prototipo en el celular: https://claude.ai/artifact/F5ByREZVUj8egRiEAQXavi |
+| No hay laptop | La app en el celular: https://salvadorafer11.github.io/abarrotespos/ (funciona sin internet) |
 
 ## Qué NO hacer
 
