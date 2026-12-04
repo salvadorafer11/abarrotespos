@@ -1,6 +1,6 @@
 # Entrega E4 · AbarrotesPOS (Trusted Data Lab)
 
-**Equipo:** Ángel Salvador Álvarez Fernández (Análisis) · Julio Alberto Orozco Téllez (Ingeniería de Datos) · José Rey Sánchez Navarro (Calidad) · **Etiqueta:** `e4` · **App pública:** https://salvadorafer11.github.io/abarrotespos/ · **Tablero completo:** instalador de Windows o `streamlit run tablero/app.py`
+**Equipo:** Ángel Salvador Álvarez Fernández (Análisis) · Julio Alberto Orozco Téllez (Ingeniería de Datos) · José Rey Sánchez Navarro (Calidad) · **Etiqueta:** `e4` · **App pública:** https://salvadorafer11.github.io/abarrotespos/ · **Tablero completo:** instalador de Windows o `streamlit run tablero/app.py` · **Video de portafolio:** [`video/portafolio.mp4`](video/portafolio.mp4)
 
 ## Resumen en tres líneas
 
@@ -36,7 +36,7 @@ AbarrotesPOS le dice a una tienda de barrio cuánto va a vender las próximas do
 | ~~`docs/reporte-final.pdf`~~ (hecho el 2-dic) | Julio |
 | ~~Relatoría final: reflexión y horas de Julio~~ (hecho el 4-dic) | Julio |
 | Relatoría final: reflexión en las tres materias y horas | José Rey |
-| Video de 2 minutos para el portafolio | Julio |
+| ~~Video para el portafolio~~ (hecho el 4-dic: [`video/portafolio.mp4`](video/portafolio.mp4), 2 min 40 s) | Julio |
 | ~~MoProSoft/CMMI y retrospectiva PSP~~ (hechos: [`autoevaluacion-moprosoft-cmmi.md`](../calidad/autoevaluacion-moprosoft-cmmi.md), [`retrospectiva-psp-jose-rey.md`](../calidad/retrospectiva-psp-jose-rey.md)) | José Rey |
 | ~~Evidencia de la visita~~ (hecha el 2-dic: [`visita-cliente.md`](visita-cliente.md) y video editado) | Ángel |
 | ~~App para instalar en la tienda~~ (en línea el 3-dic) | Ángel |
