@@ -26,3 +26,4 @@ local-20261127T190254,local,profeco_qqp,2026-11-27T19:02:54.172595+00:00,2026-11
 49212267337,schedule,osm_overpass,2026-12-14T04:26:40.208478+00:00,2026-12-14T04:26:57.286007+00:00,17.08,failure,0,,Sin respuesta valida de https://overpass-api.de/api/interpreter tras 3 intentos (HTTP 502)
 49212267337,schedule,profeco_qqp,2026-12-14T04:27:00.988041+00:00,2026-12-14T04:27:11.865238+00:00,10.88,success,44844,,qqp_zona_metropolitana_de_guadalajara_2026-10.csv.gz
 49523030697,schedule,open_meteo,2026-12-15T10:52:13.145770+00:00,2026-12-15T10:52:15.168293+00:00,2.02,success,709,,clima_2025-01-01_2026-12-10.json.gz
+49736492255,schedule,open_meteo,2026-12-16T06:38:18.613695+00:00,2026-12-16T06:38:20.976763+00:00,2.36,success,710,,clima_2025-01-01_2026-12-11.json.gz
