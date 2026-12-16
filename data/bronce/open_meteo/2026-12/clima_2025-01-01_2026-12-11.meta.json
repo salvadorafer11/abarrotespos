@@ -13,8 +13,8 @@
   "fuente": "open_meteo",
   "archivo": "clima_2025-01-01_2026-12-11.json.gz",
   "bytes": 20323,
-  "sha256": "3864e18ac0cf7f43ebfa061e95c2c7a111a657d756855a153fb190227c23980c",
-  "capturado_utc": "2026-12-16T06:38:20.975987+00:00",
+  "sha256": "a287952614ae342d84f33105201036ad7e21d64099f2152c7f03efa5d4d29960",
+  "capturado_utc": "2026-12-16T21:47:41.313179+00:00",
   "user_agent": "TDL-AbarrotesPOS/0.2.0 (proyecto academico TecNM campus Colima; contacto: )",
   "version_extractor": "0.2.0"
 }
