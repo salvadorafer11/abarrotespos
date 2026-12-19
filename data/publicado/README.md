@@ -1,6 +1,6 @@
 # Dataset AbarrotesPOS — ventas de tienda de abarrotes
 
-**Licencia:** CC BY 4.0 (ver `LICENSE`) · **Generado:** 2026-12-18
+**Licencia:** CC BY 4.0 (ver `LICENSE`) · **Generado:** 2026-12-19
 **Ficha técnica completa (datasheet):** `docs/E3/datasheet.md` del repositorio.
 
 ## ⚠️ Lo primero que debes saber
