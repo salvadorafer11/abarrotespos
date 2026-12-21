@@ -1,0 +1,14 @@
+{
+  "url": "https://overpass-api.de/api/interpreter",
+  "consulta": "[out:json][timeout:60];(nwr[\"shop\"=\"convenience\"](19.2,-103.78,19.31,-103.67);nwr[\"shop\"=\"supermarket\"](19.2,-103.78,19.31,-103.67);nwr[\"shop\"=\"greengrocer\"](19.2,-103.78,19.31,-103.67);nwr[\"shop\"=\"butcher\"](19.2,-103.78,19.31,-103.67);nwr[\"shop\"=\"general\"](19.2,-103.78,19.31,-103.67);nwr[\"shop\"=\"kiosk\"](19.2,-103.78,19.31,-103.67););out center tags;",
+  "licencia": "ODbL 1.0 (OpenStreetMap)",
+  "nota": "etiquetas de contacto eliminadas antes de guardar",
+  "terminos": "https://wiki.openstreetmap.org/wiki/Overpass_API",
+  "fuente": "osm_overpass",
+  "archivo": "tiendas_2026-12-21.json.gz",
+  "bytes": 23996,
+  "sha256": "0f14ccdf1cc06cb67db897e467a296e65f3a582c50596de664f356052e331a6b",
+  "capturado_utc": "2026-12-21T21:43:48.653855+00:00",
+  "user_agent": "TDL-AbarrotesPOS/0.2.0 (proyecto academico TecNM campus Colima; contacto: github.com/salvadorafer11/abarrotespos)",
+  "version_extractor": "0.2.0"
+}
